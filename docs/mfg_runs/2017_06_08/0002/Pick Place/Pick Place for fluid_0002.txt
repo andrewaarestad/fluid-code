@@ -1,0 +1,268 @@
+Altium Designer Pick and Place Locations
+C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\./outputs\Pick Place\Pick Place for fluid_0002.txt
+
+========================================================================================================================
+File Design Information:
+
+Date:       06/06/17
+Time:       10:34
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mil
+
+Designator Comment                          Layer       Footprint                   Center-X(mil) Center-Y(mil) Rotation Description                      
+J4         Header 3                         BottomLayer HDR1X3                      2650.000      2724.000      0        Header, 3-Pin                    
+J3         Header 3                         BottomLayer HDR1X3                      2997.047      2726.953      0        Header, 3-Pin                    
+C118       C1206                            TopLayer    1206                        2505.000      725.000       180      Capacitor                        
+C117       C1206                            TopLayer    1206                        2305.000      725.000       360      Capacitor                        
+C116       C1206                            TopLayer    1206                        3125.000      1035.000      270      Capacitor                        
+C115       C1206                            TopLayer    1206                        3123.000      852.000       90       Capacitor                        
+C114       C1206                            TopLayer    1206                        3072.000      73.000        360      Capacitor                        
+C113       C1206                            TopLayer    1206                        3072.000      167.000       360      Capacitor                        
+C112       C1206                            TopLayer    1206                        2852.000      287.000       360      Capacitor                        
+C111       C1206                            TopLayer    1206                        2852.000      376.000       360      Capacitor                        
+TP1        Test Point                       TopLayer    5019                        3320.000      1210.000      90       PC TEST POINT MINI SMD           
+C52        C0805                            TopLayer    C0805                       2959.000      826.000       180      Capacitor                        
+C110       C0603                            TopLayer    C0603                       3180.000      2770.000      270      Capacitor                        
+C109       CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      3290.000      2770.000      90       CAP TANT 22UF 16V 20% 1210       
+C108       CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      3460.000      2770.000      90       CAP TANT 22UF 16V 20% 1210       
+R47        R0603                            TopLayer    R0603                       3540.000      846.000       270      Resistor                         
+R49        R0603                            TopLayer    R0603                       3500.000      130.000       90       Resistor                         
+R87        R0603                            TopLayer    R0603                       729.000       644.000       270      Resistor                         
+R73        R0603                            TopLayer    R0603                       2428.000      2651.000      180      Resistor                         
+R75        R0603                            TopLayer    R0603                       2148.000      2856.000      270      Resistor                         
+R78        R0603                            TopLayer    R0603                       1825.000      950.000       180      Resistor                         
+R84        R0603                            TopLayer    R0603                       1278.000      500.000       270      Resistor                         
+R82        R0603                            TopLayer    R0603                       1178.000      295.000       360      Resistor                         
+R52        R0603                            TopLayer    R0603                       2479.000      841.000       90       Resistor                         
+R55        R0603                            TopLayer    R0603                       2459.000      1391.000      180      Resistor                         
+R58        R0603                            TopLayer    R0603                       2803.000      491.000       270      Resistor                         
+R61        R0603                            TopLayer    R0603                       2130.000      460.000       360      Resistor                         
+X1         25 MHz Crystal                   TopLayer    NDK_26MHZ_XT                975.000       2829.000      180      CRYSTAL 26.0000MHZ 10PF SMD      
+U17        LT1763-1.8V                      TopLayer    lt1763_s8                   653.000       1082.000      270      IC REG LDO 1.8V 0.5A 8SOIC       
+U16        LT1611                           TopLayer    sot23_5                     1408.000      426.630       180      IC REG MULTI CONFG INV ADJ SOT23 
+U15        LT1964-BYP                       TopLayer    sot23_5                     1606.756      871.701       180                                       
+U14        LT1761-SD                        TopLayer    sot23_5                     2104.000      2702.102      180                                       
+U13        TC8020                           TopLayer    tc8020                      2856.701      2127.142      180      MOSFET 6N/6P-CH 200V 56VQFN      
+U12        MD1715                           TopLayer    MD1715                      3314.417      2131.827      180      IC ULTRASOUND DRIVER 40VQFN      
+U11        BAV99L                           TopLayer    SOT23                       2125.000      2235.000      90                                        
+U10        HIGH VOLTAGE PROTECT T/R SWITCH  TopLayer    SOT89                       2339.000      2216.929      180      HIGH VOLTAGE PROTECT T/R SWITCH  
+U9         BAV99L                           TopLayer    SOT23                       2121.000      1815.000      90                                        
+U8         HIGH VOLTAGE PROTECT T/R SWITCH  TopLayer    SOT89                       2339.000      1796.071      180      HIGH VOLTAGE PROTECT T/R SWITCH  
+U7         IC REG MULT CONFIG INV ADJ 8MSOP TopLayer    LT8570_MSOP8                2344.000      361.433       180      IC REG MULT CONFIG INV ADJ 8MSOP 
+U6         IC REG MULT CONFIG INV ADJ 8MSOP TopLayer    LT8570_MSOP8                2330.614      1303.894      90       IC REG MULT CONFIG INV ADJ 8MSOP 
+U5         IC REG MULT CONFIG INV ADJ 8MSOP TopLayer    LT8570_MSOP8                3570.630      323.000       270      IC REG MULT CONFIG INV ADJ 8MSOP 
+U4         AD9553                           TopLayer    AD9553                      855.000       2578.000      180      IC INTEGER-N CLCK GEN 32LFCSP    
+U3         AD8041                           TopLayer    SOIC-8                      1911.874      2261.000      180      IC OPAMP VFB 170MHZ RRO 8SOIC    
+U2         AD8041                           TopLayer    SOIC-8                      1911.874      1843.181      180      IC OPAMP VFB 170MHZ RRO 8SOIC    
+U1         LTC2265                          TopLayer    LTC2265                     777.000       2126.000      180      IC ADC 12BIT SER/PAR 65M 40-QFN  
+T2         1:1 FLUX COUPLED TRANS .3-200MHZ TopLayer    MABAES0060                  1421.000      2335.000      360      1:1 FLUX COUPLED TRANS .3-200MHZ 
+T1         1:1 FLUX COUPLED TRANS .3-200MHZ TopLayer    MABAES0060                  1421.000      1919.000      360      1:1 FLUX COUPLED TRANS .3-200MHZ 
+R88        R0603                            TopLayer    R0603                       499.000       944.000       90       Resistor                         
+R86        R0603                            TopLayer    R0603                       1533.000      570.000       270      Resistor                         
+R85        R0603                            TopLayer    R0603                       1398.000      570.000       90       Resistor                         
+R83        R0603                            TopLayer    R0603                       1813.000      150.000       360      Resistor                         
+R81        R0603                            TopLayer    R0603                       1491.000      994.000       270      Resistor                         
+R80        R0603                            TopLayer    R0603                       1491.000      864.000       270      Resistor                         
+R79        R0603                            TopLayer    R0603                       1456.000      769.000       180      Resistor                         
+R77        R0603                            TopLayer    R0603                       1983.000      2836.000      270      Resistor                         
+R76        R0603                            TopLayer    R0603                       1983.000      2701.000      270      Resistor                         
+R74        R0603                            TopLayer    R0603                       1859.000      2667.102      180      Resistor                         
+R72        R0603                            BottomLayer R0603                       3836.000      1573.000      90       Resistor                         
+R71        R0603                            BottomLayer R0603                       3902.000      1783.000      90       Resistor                         
+R70        R0603                            TopLayer    R0603                       2894.000      2626.000      270      Resistor                         
+R69        R0603                            TopLayer    R0603                       2964.000      2626.000      270      Resistor                         
+R68        R0603                            BottomLayer R0603                       3718.000      1787.000      90       Resistor                         
+R67        R0603                            TopLayer    R0603                       2784.000      1616.000      270      Resistor                         
+R66        R0603                            TopLayer    R0603                       2714.000      1616.000      270      Resistor                         
+R65        R0603                            TopLayer    R0603                       2215.000      2240.000      90       Resistor                         
+R64        R0603                            TopLayer    R0603                       2211.000      1819.000      90       Resistor                         
+R63        R0603                            TopLayer    R0603                       2134.000      399.661       360      Resistor                         
+R62        R0603                            TopLayer    R0603                       2513.000      261.000       90       Resistor                         
+R60        R0603                            TopLayer    R0603                       2428.000      216.000       270      Resistor                         
+R59        R0603                            TopLayer    R0603                       2407.000      558.000       90       Resistor                         
+R57        R0603                            TopLayer    R0603                       2390.000      1460.000      180      Resistor                         
+R56        R0603                            TopLayer    R0603                       2219.000      1158.000      360      Resistor                         
+R54        R0603                            TopLayer    R0603                       2166.000      1240.000      360      Resistor                         
+R53        R0603                            TopLayer    R0603                       2960.000      900.000       360      Resistor                         
+R51        R0603                            TopLayer    R0603                       3560.000      130.000       90       Resistor                         
+R50        R0603                            TopLayer    R0603                       3659.630      484.000       180      Resistor                         
+R48        R0603                            TopLayer    R0603                       3720.000      406.000       180      Resistor                         
+R46        R0603                            TopLayer    R0603                       3415.000      241.000       90       Resistor                         
+R45        R0603                            TopLayer    R0603                       3235.000      231.000       270      Resistor                         
+R44        R0603                            TopLayer    R0603                       3130.000      286.000       90       Resistor                         
+R43        R0603                            TopLayer    R0603                       3095.000      381.000       180      Resistor                         
+R42        R0603                            TopLayer    R0603                       3235.000      371.000       360      Resistor                         
+R31        R0603                            BottomLayer R0603                       795.000       2749.000      360      Resistor                         
+R30        R0402                            TopLayer    R0402                       740.000       2754.000      360      Resistor                         
+R26        R0603                            TopLayer    R0603                       595.000       2628.000      90       Resistor                         
+R25        R0603                            BottomLayer R0603                       890.000       2609.000      180      Resistor                         
+R24        R0603                            BottomLayer R0603                       890.000       2664.000      180      Resistor                         
+R23        R0402                            TopLayer    R0402                       1229.000      2393.000      360      Resistor                         
+R22        R0402                            TopLayer    R0402                       1290.000      2373.000      270      Resistor                         
+R21        R0603                            TopLayer    R0603                       1591.240      2286.000      180      Resistor                         
+R20        R0603                            TopLayer    R0603                       1714.549      2286.000      180      Resistor                         
+R19        R0402                            TopLayer    R0402                       1290.000      2293.000      270      Resistor                         
+R18        R0603                            TopLayer    R0603                       1781.370      2121.000      360      Resistor                         
+R17        R0402                            TopLayer    R0402                       1229.000      2273.000      360      Resistor                         
+R16        R0603                            BottomLayer R0603                       1976.000      2230.000      180      Resistor                         
+R15        R0603                            BottomLayer R0603                       2156.370      2236.000      180      Resistor                         
+R14        R0402                            TopLayer    R0402                       1344.685      2215.000      180      Resistor                         
+R13        R0402                            TopLayer    R0402                       1229.000      1976.315      360      Resistor                         
+R12        R0402                            TopLayer    R0402                       1290.000      1955.315      270      Resistor                         
+R11        R0603                            TopLayer    R0603                       1591.240      1868.000      180      Resistor                         
+R10        R0603                            TopLayer    R0603                       1714.549      1867.000      180      Resistor                         
+R9         R0402                            TopLayer    R0402                       1290.000      1875.315      270      Resistor                         
+R8         R0603                            TopLayer    R0603                       1793.000      1696.000      360      Resistor                         
+R7         R0402                            TopLayer    R0402                       1228.685      1856.748      360      Resistor                         
+R6         R0603                            BottomLayer R0603                       1978.000      1816.000      180      Resistor                         
+R5         R0603                            BottomLayer R0603                       2148.000      1816.000      180      Resistor                         
+R4         R0402                            TopLayer    R0402                       1346.000      2034.000      180      Resistor                         
+R3         R0402                            TopLayer    R0402                       750.000       1890.000      90       Resistor                         
+R2         R0603                            TopLayer    R0603                       746.000       1795.000      360      Resistor                         
+R1         R0402                            TopLayer    R0402                       815.000       2370.000      180      Resistor                         
+L9         BEAD                             TopLayer    1206                        284.000       1325.000      270                                       
+L8         BEAD                             TopLayer    1206                        838.000       1432.000      360                                       
+L7         BEAD                             TopLayer    1206                        838.000       1322.000      360                                       
+L6         FIXED IND 22UH 250MA 710 MOHM    TopLayer    1210                        1658.000      215.000       270      FIXED IND 22UH 250MA 710 MOHM    
+L5         FIXED IND 22UH 250MA 710 MOHM    TopLayer    1210                        1528.000      215.000       90       FIXED IND 22UH 250MA 710 MOHM    
+L4         FIXED IND 120UH 480MA 930 MOHM   TopLayer    SDR0604                     2619.000      511.433       90       FIXED IND 120UH 480MA 930 MOHM   
+L3         FIXED IND 120UH 480MA 930 MOHM   TopLayer    SDR0604                     2741.433      1042.000      270      FIXED IND 120UH 480MA 930 MOHM   
+L2         FIXED IND 120UH 480MA 930 MOHM   TopLayer    SDR0604                     2476.433      1042.000      90       FIXED IND 120UH 480MA 930 MOHM   
+L1         FIXED IND 68UH 800MA 400 MOHM    TopLayer    74404054680                 3455.000      576.000       180      FIXED IND 68UH 800MA 400 MOHM    
+D11        MBR0520LT1G                      TopLayer    MBR0520LT1G                 1716.000      438.000       270      Schottky Diode                   
+D9         DIODE ARRAY GP 300V 225MA SOT26  TopLayer    MMBD3004BRM-7-F             2565.244      2121.354      270      DIODE ARRAY GP 300V 225MA SOT26  
+D8         DIODE ARRAY GP 300V 225MA SOT26  TopLayer    MMBD3004BRM-7-F             2565.244      1966.354      270      DIODE ARRAY GP 300V 225MA SOT26  
+D7         RB520CM-60                       TopLayer    RB520CM-60                  2436.000      480.000       360      Schottky Diode                   
+D6         RB520CM-60                       TopLayer    RB520CM-60                  2621.299      1270.000      360      Schottky Diode                   
+D5         RB520CM-60                       TopLayer    RB520CM-60                  3470.000      226.000       90       Schottky Diode                   
+D4         RB520CM-60                       TopLayer    RB520CM-60                  3340.000      351.000       360      Schottky Diode                   
+D3         RB520CM-60                       TopLayer    RB520CM-60                  3290.000      436.000       180      Schottky Diode                   
+D2         RB520CM-60                       TopLayer    RB520CM-60                  3200.000      446.000       90       Schottky Diode                   
+D1         Green LED                        TopLayer    0805_diode                  595.000       2758.000      270      Green 0805 LED                   
+C107       C0805                            TopLayer    C0805                       189.000       1340.000      90       Capacitor                        
+C106       C0402                            TopLayer    C0402                       234.000       1475.000      270      Capacitor                        
+C105       C0402                            TopLayer    C0402                       284.000       1475.000      90       Capacitor                        
+C104       C0402                            TopLayer    C0402                       184.000       1475.000      270      Capacitor                        
+C58        C0805                            TopLayer    C0805                       2310.000      640.000       360      Capacitor                        
+C103       C0805                            TopLayer    C0805                       688.000       887.000       360      Capacitor                        
+C102       C0603                            TopLayer    C0603                       693.000       812.000       360      Capacitor                        
+C101       C0603                            TopLayer    C0603                       693.000       747.000       360      Capacitor                        
+C100       C0402                            TopLayer    C0402                       659.000       1244.000      180      Capacitor                        
+C99        CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      618.000       1342.000      180      CAP TANT 22UF 16V 20% 1210       
+C98        C0402                            BottomLayer C0402                       624.000       1114.000      180      Capacitor                        
+C97        C0603                            TopLayer    C0603                       1458.000      570.000       90       Capacitor                        
+C96        C0805                            TopLayer    C0805                       1858.000      275.000       270      Capacitor                        
+C95        C0805                            TopLayer    C0805                       1598.000      375.000       360      Capacitor                        
+C94        CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      1318.000      225.000       270      CAP TANT 22UF 16V 20% 1210       
+C93        CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      1361.000      924.000       270      CAP TANT 22UF 16V 20% 1210       
+C92        C0603                            TopLayer    C0603                       1251.000      894.000       270      Capacitor                        
+C91        C0603                            TopLayer    C0603                       1191.000      894.000       270      Capacitor                        
+C90        CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      1781.000      799.000       90       CAP TANT 22UF 16V 20% 1210       
+C89        C0402                            TopLayer    C0402                       1636.000      974.000       360      Capacitor                        
+C88        C0603                            TopLayer    C0603                       1589.000      2702.102      270      Capacitor                        
+C87        C0603                            TopLayer    C0603                       1509.000      2702.102      270      Capacitor                        
+C86        CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      1709.000      2737.102      90       CAP TANT 22UF 16V 20% 1210       
+C85        CAP TANT 22UF 16V 20% 1210       TopLayer    1411_C                      2278.000      2726.000      90       CAP TANT 22UF 16V 20% 1210       
+C84        C0805                            BottomLayer C0805                       3374.000      2161.000      360      Capacitor                        
+C83        C0805                            BottomLayer C0805                       3190.000      2170.000      180      Capacitor                        
+C82        C0805                            TopLayer    C0805                       2884.000      2416.000      270      Capacitor                        
+C81        C0805                            TopLayer    C0805                       2874.000      1836.000      90       Capacitor                        
+C80        C0805                            TopLayer    C0805                       2964.000      2416.000      270      Capacitor                        
+C79        C0805                            TopLayer    C0805                       2954.000      1836.000      270      Capacitor                        
+C78        C0603                            TopLayer    C0603                       3109.000      2246.000      180      Capacitor                        
+C77        C0603                            TopLayer    C0603                       3109.000      2356.000      180      Capacitor                        
+C76        C0603                            TopLayer    C0603                       3109.000      2301.000      180      Capacitor                        
+C75        C0603                            TopLayer    C0603                       3109.000      2411.000      180      Capacitor                        
+C74        C0603                            TopLayer    C0603                       3104.000      2016.000      180      Capacitor                        
+C73        C0603                            TopLayer    C0603                       3104.000      1896.000      180      Capacitor                        
+C72        C0603                            TopLayer    C0603                       3104.000      1956.000      180      Capacitor                        
+C71        C0603                            TopLayer    C0603                       3105.244      1831.787      180      Capacitor                        
+C70        C0805                            BottomLayer C0805                       3249.000      1776.000      90       Capacitor                        
+C69        C0805                            BottomLayer C0805                       3229.000      2411.000      270      Capacitor                        
+C68        C0805                            TopLayer    C0805                       2804.000      2416.000      270      Capacitor                        
+C67        C0805                            TopLayer    C0805                       2794.000      1836.000      90       Capacitor                        
+C66        C0805                            TopLayer    C0805                       2724.000      2416.000      270      Capacitor                        
+C65        C0805                            TopLayer    C0805                       2714.000      1836.000      90       Capacitor                        
+C64        C0805                            TopLayer    C0805                       3247.000      1738.000      90       Capacitor                        
+C63        C0805                            BottomLayer C0805                       3414.000      2411.000      270      Capacitor                        
+C62        C0805                            TopLayer    C0805                       3474.000      1876.000      90       Capacitor                        
+C61        C0805                            TopLayer    C0805                       2513.000      121.000       270      Capacitor                        
+C60        C0805                            TopLayer    C0805                       2134.000      329.661       180      Capacitor                        
+C59        C0805                            TopLayer    C0805                       2309.000      523.000       360      Capacitor                        
+C57        C0805                            TopLayer    C0805                       2594.000      259.661       270      Capacitor                        
+C56        C0805                            TopLayer    C0805                       2678.000      261.000       90       Capacitor                        
+C55        C0805                            TopLayer    C0805                       2085.000      1159.000      180      Capacitor                        
+C54        C0805                            TopLayer    C0805                       2240.000      1460.000      180      Capacitor                        
+C53        C0805                            TopLayer    C0805                       2924.000      1021.000      270      Capacitor                        
+C51        C0805                            TopLayer    C0805                       2229.000      1086.000      180      Capacitor                        
+C50        C0805                            TopLayer    C0805                       2259.370      960.000       360      Capacitor                        
+C49        C0603                            TopLayer    C0603                       2609.000      1211.000      180      Capacitor                        
+C48        C0805                            TopLayer    C0805                       3804.630      484.000       360      Capacitor                        
+C47        C0805                            TopLayer    C0805                       3660.000      170.000       360      Capacitor                        
+C46        C0805                            TopLayer    C0805                       3320.000      226.000       270      Capacitor                        
+C45        C0805                            TopLayer    C0805                       3664.630      559.000       360      Capacitor                        
+C44        C0805                            TopLayer    C0805                       3580.000      736.000       180      Capacitor                        
+C43        C0805                            TopLayer    C0805                       3415.000      391.000       90       Capacitor                        
+C42        C0805                            TopLayer    C0805                       3095.000      461.000       180      Capacitor                        
+C41        C0805                            TopLayer    C0805                       3270.000      546.000       90       Capacitor                        
+C40        C0402                            TopLayer    C0402                       675.000       2699.000      90       Capacitor                        
+C39        C0402                            TopLayer    C0402                       740.000       2719.000      360      Capacitor                        
+C38        C0402                            BottomLayer C0402                       875.000       2431.000      180      Capacitor                        
+C37        C0402                            BottomLayer C0402                       638.000       2552.000      360      Capacitor                        
+C36        C0402                            TopLayer    C0402                       910.000       2390.000      180      Capacitor                        
+C35        C0402                            BottomLayer C0402                       780.000       2568.000      180      Capacitor                        
+C34        C0402                            BottomLayer C0402                       780.000       2608.000      180      Capacitor                        
+C33        C0402                            BottomLayer C0402                       675.000       2698.685      270      Capacitor                        
+C32        C0402                            TopLayer    C0402                       2011.370      2441.000      270      Capacitor                        
+C31        C0402                            TopLayer    C0402                       2061.370      2441.000      270      Capacitor                        
+C30        C0402                            TopLayer    C0402                       1148.000      2333.000      270      Capacitor                        
+C29        C0402                            TopLayer    C0402                       1229.000      2333.000      180      Capacitor                        
+C28        C0402                            TopLayer    C0402                       1344.685      2175.000      180      Capacitor                        
+C27        C0603                            BottomLayer C0603                       1976.000      2285.000      360      Capacitor                        
+C26        C0402                            TopLayer    C0402                       1696.000      2215.000      360      Capacitor                        
+C25        C0402                            TopLayer    C0402                       1696.000      2175.000      360      Capacitor                        
+C24        C0402                            TopLayer    C0402                       2003.000      2026.685      270      Capacitor                        
+C23        C0402                            TopLayer    C0402                       2043.000      2026.685      270      Capacitor                        
+C22        C0402                            TopLayer    C0402                       1148.000      1915.000      270      Capacitor                        
+C21        C0402                            TopLayer    C0402                       1229.000      1916.748      180      Capacitor                        
+C20        C0402                            TopLayer    C0402                       1346.000      2079.000      180      Capacitor                        
+C19        C0603                            BottomLayer C0603                       1978.000      1871.000      360      Capacitor                        
+C18        C0402                            TopLayer    C0402                       1688.000      1801.000      360      Capacitor                        
+C17        C0402                            TopLayer    C0402                       1688.000      1761.000      360      Capacitor                        
+C12        C0402                            TopLayer    C0402                       786.000       1935.000      90       Capacitor                        
+C11        C0402                            TopLayer    C0402                       1002.000      2126.000      270      Capacitor                        
+C10        C0402                            TopLayer    C0402                       967.000       2126.000      270      Capacitor                        
+C9         C0402                            TopLayer    C0402                       932.000       2126.000      270      Capacitor                        
+C8         C0402                            TopLayer    C0402                       797.000       2311.000      270      Capacitor                        
+C7         C0402                            TopLayer    C0402                       832.000       2311.000      90       Capacitor                        
+C6         C0402                            TopLayer    C0402                       1057.000      2106.000      360      Capacitor                        
+C5         C0402                            TopLayer    C0402                       1057.000      2146.000      360      Capacitor                        
+C1         C0402                            TopLayer    C0402                       921.000       2310.000      180      Capacitor                        
+C2         C0402                            TopLayer    C0402                       857.000       1862.000      90       Capacitor                        
+C3         C0402                            BottomLayer C0402                       611.000       2060.000      90       Capacitor                        
+C4         C0402                            BottomLayer C0402                       611.000       2175.000      270      Capacitor                        
+D10        DIODE ARRAY GP 300V 225MA SOT26  TopLayer    MMBD3004BRM-7-F             2564.000      2286.000      270      DIODE ARRAY GP 300V 225MA SOT26  
+C13        C0402                            TopLayer    C0402                       902.000       1862.000      90       Capacitor                        
+C14        C0402                            TopLayer    C0402                       947.000       1862.000      90       Capacitor                        
+C15        C0402                            TopLayer    C0402                       997.000       1862.000      90       Capacitor                        
+C16        C0402                            TopLayer    C0402                       921.000       2350.000      180      Capacitor                        
+P1         Header 17X2                      TopLayer    AMPHENOL_20021121_00034T4LF 3825.000      2120.000      270      Header, 17-Pin, Dual row         
+P2         Header 17X2                      TopLayer    AMPHENOL_20021121_00034T4LF 175.000       2120.000      270      Header, 17-Pin, Dual row         
+R27        R0603                            TopLayer    R0603                       1300.000      2905.000      180      Resistor                         
+R28        R0603                            TopLayer    R0603                       1175.000      2870.000      180      Resistor                         
+R29        R0603                            TopLayer    R0603                       1300.000      2825.000      180      Resistor                         
+R32        R0603                            TopLayer    R0603                       1300.000      2695.000      180      Resistor                         
+R33        R0603                            TopLayer    R0603                       1175.000      2730.000      180      Resistor                         
+R34        R0603                            TopLayer    R0603                       1300.000      2765.000      180      Resistor                         
+R35        R0603                            TopLayer    R0603                       1175.000      2800.000      180      Resistor                         
+R36        R0603                            TopLayer    R0603                       1300.000      2485.000      180      Resistor                         
+R37        R0603                            TopLayer    R0603                       1175.000      2520.000      180      Resistor                         
+R38        R0603                            TopLayer    R0603                       1300.000      2555.000      180      Resistor                         
+R39        R0603                            TopLayer    R0603                       1175.000      2590.000      180      Resistor                         
+R40        R0603                            TopLayer    R0603                       1300.000      2625.000      180      Resistor                         
+R41        R0603                            TopLayer    R0603                       1175.000      2660.000      180      Resistor                         
+J1         CONN RCPT 3POS 1.25MM R/A SMD    TopLayer    5023860370                  2997.047      2862.008      0                                         
+J2         CONN RCPT 3POS 1.25MM R/A SMD    TopLayer    5023860370                  2650.000      2862.992      0                                         
+R89        R0805                            BottomLayer R0805                       3040.000      2651.000      180      Resistor                         
+R90        R0805                            BottomLayer R0805                       2690.000      2651.000      180      Resistor                         

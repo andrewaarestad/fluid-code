@@ -1,0 +1,14 @@
+Project Outputs Generation Report
+---------------------------------
+Start Output Generation At 11:50:48 AM On 12/13/2018
+
+Output: BOM_PartType
+Type  : BOM
+From  : Variant [[No Variations]] of Project [Fluid_v3_4.PrjPcb]
+   Generated File[BOM_PartType-Fluid_v3_4.xlsx]
+
+
+Files Generated   : 1
+Documents Printed : 0
+
+Finished Output Generation At 11:50:54 AM On 12/13/2018

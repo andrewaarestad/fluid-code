@@ -1,0 +1,664 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD16\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">3/7/2019</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">4:34:44 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:23</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc" class="file"><acronym title="C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc">C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">68</td></tr>
+</table>
+</td>
+</table><a name="IDVHXE1ABB5SX4I1M1SRQHPC32GMQEZITWAZZ4CZIBSM3PWTWTFGJL"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPALRAOO4AIOWGLWZSSFNW0BOFBEOMSOKVPOANWGD0PKZF4Y4FXCH">Board Clearance Constraint (Gap=0mm) ((OnLayer('Top Overlay')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEAHQVOPLIOHWEQ0T5ZYELNS4GORIQU0TXDDWG2NDBKX1VVKN24OJ">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">7</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMFRM21KRMDDFLO3FJOOP0B1NGDFVCCD0GGCARHB13OPCQRU5GUEM">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGU0UFLJJUN4HLZJTKBCMTWY4NG1HPQZYDYARMPDJDXY42X1RKDYE">Assembly Testpoint Usage (Valid =One Required, Allow multiple per net=No) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUPDDSEPZK1QHNVEOY2LQVBZTBGK4B5NKARRU44N5IMBZZNJ3F0PK">Assembly Testpoint Style (Under Component=Yes) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDM4TVVPCZGM2LN14W4GFKHO2YYHM3VR0D2NQ2XFNMRFPTOCSCKJEC">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDDJXUPSBEHN0PVM4D0VWV50CBOY0PLM22EHX0GKSFD0M1BF3SUFI">Silk to Silk (Clearance=0.254mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID52Z0GXGPEQUQYZRAEK30SPQ3LA5ITLKAKUQOFIXBAE3KKBN4SN">Silk To Solder Mask (Clearance=0.254mm) (Disabled)(IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIFXZK0TQF1UZCV4ZZ4XI2LRKJBHGXXJ43AMPWHEEBH0EKV15HIFL">Minimum Solder Mask Sliver (Gap=0.076mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDM4EGGOJR1A1ULSZV2LEOC1LHPP2SHZ5Z15LUCRLH4B1XLHMNUA0D">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGWFRB0DTGI1EDR4Z451VZDBJMDFZH2IUPM5PJKP1EQIIJ3L5OL2H">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRJULELJNNN31F433OX41NHVTGNMQT3SYJXUAHXKEMRZ14E5QA2WL">Fabrication Testpoint Usage (Valid =One Required, Allow multiple per net=No) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDM4DCXC5EJFXTCJOPZ3YNNX0MLAQ0FHKMJIDCLGR4L3HJTBFSROP">Fabrication Testpoint Style (Under Component=Yes) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1A2FFHHA4A0BDZP3LG0J3TBDHICE1QGLSPYULZFKRJWIU4CUUMYK">Hole Size Constraint (Min=0.191mm) (Max=4.064mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQLVZCII513YIDG54MH42KICF1H3IOMNEMS3MVADCRKASVQSFE0UB">Component Clearance Constraint ( Horizontal Gap = 0.254mm, Vertical Gap = 0.127mm ) (All),(All) </a></td>
+<td class="column2">10</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYK2OEJH0V4LBFJVQOOI50MXUCLO5MKNG3W02B0CBNWMILQYIFD2">Room FPGA_BOOT (Bounding Region = (182.397mm, 181.28mm, 197.764mm, 194.361mm) (Disabled)(InComponentClass('FPGA_BOOT'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDS12H1KRWNA0RPMVXMDILQT0W1FROEMDQLWY12EMOSFI1SUXCG34L">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDM5RIF3BE1CULPUXR0V2VBYXXRFWZOCM1D4IS0DLM5LZNHFV3TTWE">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDF1BRILQ3WVJQKPQK4BRQ5S32EEQXPNBSPIVFAKONXT3VGEQUYXKG">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.381mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDORKEUAMDCLGEB2RQUYCP4JGEKD5VXUXYQFGCTMJJZ2T41HPKKOFH">Matched Lengths(Tolerance=2.032mm) (InNetClass('ADC_LVDS'))</a></td>
+<td class="column2">8</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCOL2S2QCA0EXKM1BSV3HMYYGYLKWLAAYQR5QGM0AXYANBK0OZXL">Matched Lengths(Tolerance=0.508mm) ((InDifferentialPair('DDR3_DQS_0') OR InDifferentialPair('DDR3_DQS_1') OR InDifferentialPair('DDRCK')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFNS40L1WUAD4G5VEXPREUC1WR35KZ11S5PR5XPAAMFSAVEMYNDK">Matched Lengths(Tolerance=1.524mm) (InNetClass('DDR3_BANK1'))</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOK5ZAZYJSUSSJUAZQ4EH32LEDHRMFCQKPK51UPEW10VL5YP0YSPP">Matched Lengths(Tolerance=1.524mm) (InNetClass('DDR3_BANK0'))</a></td>
+<td class="column2">10</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDLQWYBRCOY5DLJC1HGSC0WPJWFKGNIW5ABMSPPYPTXIPBLQA4SYL">Matched Lengths(Tolerance=11.811mm) (InNetClass('DDR3_ADDR_CONTROL'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5L31UJU1JK4IHMTKEZUHOB3PKIMXXLXXBHCXHXJ2UGYCD5EZPCVH">Matched Lengths(Tolerance=0.254mm) (InNetClass('P1_Signals'))</a></td>
+<td class="column2">15</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTMPUPMDGEO1DGXMUU3QCHBVJUJYEZL2XHG4PWNP2R32PWRYH3NGJ">Matched Lengths(Tolerance=0.254mm) (InNetClass('JTAG'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNJCWLHH44VS3K5LOSDJIJ1TXCHFWLWS3YOFNPNBGER2L034AU4OD">Matched Lengths(Tolerance=0.254mm) (InNetClass('PULSER'))</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHCMY0FXRXAPNOXP5M3CEQLIR2C44JW5UGTOADSGBKTJ0SFOD4LSO">Width Constraint (Min=0.127mm) (Max=2.54mm) (Preferred=0.127mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSVOAPUT52ZCFHIDQEHK4UC4VNMD24P2OYIYT5FH3THFKIZMV3FCL">Width Constraint (Min=95.00ohms) (Max=105.0ohms) (Preferred=100.0ohms) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFRJNANZ0GBISLS3L0NYNB4JHELJDDWJL4V5MOBOK4QTKPHUMUU5E">Width Constraint (Min=0.127mm) (Max=2.54mm) (Preferred=0.254mm) ((InNet('DDR1V35') OR InNet('VCC0V95') OR InNet('VCC1V8') OR InNet('VCC2V5') OR InNet('VCC3V3') OR InNet('VCC5V0') OR InNet('GND')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSIZFAH0IPWC4N0L0EZRT1QJR4GHBWFDEA41HLBLOSX4WURLTCRJB">Width Constraint (Min=0.173mm) (Max=0.305mm) (Preferred=0.178mm) ((InNetClass('DDR3_ADDR_CONTROL') OR InNetClass('DDR3_BANK0') OR InNetClass('DDR3_BANK1')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKZWJYMG4KMIZJJRUQHM22IZRJR4DKTCYUS324MQKUKXQ5OXJHYO">Clearance Constraint (Gap=0.127mm) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1KDYL0ECPBOQHJC40X11QYB0PNE31RO2JDXMURODICGWSBYHDRFN">Clearance Constraint (Gap=0.127mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDE2EM2REULRVAPHMXNP5UVC0YFHJ5APXPMJZ3YFGFWM0IQUIKYPTP">Clearance Constraint (Gap=0.254mm) (Disabled)(InNetClass('DDR3_ADDR_CONTROL')),(InNetClass('DDR3_ADDR_CONTROL'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZQESHEUBHRSDLZG3U3Z3BI115ONNIDUDLDWVPCHTLYD5HZO155RC">Clearance Constraint (Gap=0.254mm) (Disabled)(InNetClass('DDR3_BANK1')),(InNetClass('DDR3_BANK1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZIQN5BJSWNR3PE3P32MJXXFVNBBQLJLK4OYGLTJHP0WP0VM00MJ">Clearance Constraint (Gap=0.254mm) (Disabled)(InNetClass('DDR3_BANK0')),(InNetClass('DDR3_BANK0'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWUP3EFMEGCWYJILFDIYZEPW14NUY10B3S2LXI5IJXT5I3ZX2MTAD">Matched Lengths(Tolerance=0.254mm) (InNetClass('Spare_Header'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">68</td>
+</tr>
+</table><br><a name="IDEAHQVOPLIOHWEQ0T5ZYELNS4GORIQU0TXDDWG2NDBKX1VVKN24OJ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Board Clearance Constraint (Gap=0mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4771.44mil|Location2.Y=4814.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4771.44mil|Location2.Y=4814.625mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.126mm &lt; 0.508mm) Between Arc (100.33mm,1.27mm) on BOT And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4771.44mil|Location2.Y=4814.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4771.44mil|Location2.Y=4814.625mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.126mm &lt; 0.508mm) Between Arc (100.33mm,1.27mm) on TOP And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8917.583mil|Location2.X=8938.833mil|Location1.Y=5784.557mil|Location2.Y=5827.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8917.583mil|Location2.X=8938.833mil|Location1.Y=5784.557mil|Location2.Y=5827.742mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.447mm &lt; 0.508mm) Between Text "J5" (111.076mm,27.257mm) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4573.849mil|Location2.X=4614.759mil|Location1.Y=7739.097mil|Location2.Y=7760.347mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4573.849mil|Location2.X=4614.759mil|Location1.Y=7739.097mil|Location2.Y=7760.347mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.217mm &lt; 0.508mm) Between Text "FID6" (4.039mm,75.336mm) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8311.776mil|Location2.X=8352.686mil|Location1.Y=7740.397mil|Location2.Y=7761.647mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8311.776mil|Location2.X=8352.686mil|Location1.Y=7740.397mil|Location2.Y=7761.647mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.151mm &lt; 0.508mm) Between Text "FID5" (98.984mm,75.413mm) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8312.995mil|Location2.X=8353.905mil|Location1.Y=4747.375mil|Location2.Y=4768.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8312.995mil|Location2.X=8353.905mil|Location1.Y=4747.375mil|Location2.Y=4768.625mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.203mm &lt; 0.508mm) Between Text "FID4" (99.009mm,0.203mm) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8918.649mil|Location2.X=8939.899mil|Location1.Y=5435.504mil|Location2.Y=5478.689mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8918.649mil|Location2.X=8939.899mil|Location1.Y=5435.504mil|Location2.Y=5478.689mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.393mm &lt; 0.508mm) Between Text "J4" (111.095mm,18.137mm) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDM4TVVPCZGM2LN14W4GFKHO2YYHM3VR0D2NQ2XFNMRFPTOCSCKJEC"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Net Antennae (Tolerance=0mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6841.552mil|Location2.X=6859.698mil|Location1.Y=7218.59mil|Location2.Y=7243.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6841.552mil|Location2.X=6859.698mil|Location1.Y=7218.59mil|Location2.Y=7243.814mil|Absolute=True">Net Antennae: Track (59.704mm,62.753mm)(60.949mm,62.753mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6841.552mil|Location2.X=6859.698mil|Location1.Y=7179.22mil|Location2.Y=7204.444mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6841.552mil|Location2.X=6859.698mil|Location1.Y=7179.22mil|Location2.Y=7204.444mil|Absolute=True">Net Antennae: Track (59.704mm,61.753mm)(59.876mm,61.925mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6802.182mil|Location2.X=6820.328mil|Location1.Y=7218.59mil|Location2.Y=7243.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6802.182mil|Location2.X=6820.328mil|Location1.Y=7218.59mil|Location2.Y=7243.814mil|Absolute=True">Net Antennae: Track (58.704mm,62.753mm)(59.151mm,62.306mm) on TOP </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDQLVZCII513YIDG54MH42KICF1H3IOMNEMS3MVADCRKASVQSFE0UB"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Component Clearance Constraint ( Horizontal Gap = 0.254mm, Vertical Gap = 0.127mm ) (All),(All) </th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8746.665mil|Location2.X=8754.332mil|Location1.Y=6159.424mil|Location2.Y=6167.091mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8746.665mil|Location2.X=8754.332mil|Location1.Y=6159.424mil|Location2.Y=6167.091mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component D2-Blue LED (108.839mm,36.195mm) on BOT And SMT Small Component R84-R0603 (108.839mm,36.195mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8802.427mil|Location2.X=8813.677mil|Location1.Y=6082.003mil|Location2.Y=6093.253mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8802.427mil|Location2.X=8813.677mil|Location1.Y=6082.003mil|Location2.Y=6093.253mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between Component J5-TC2050-IDC-FP (107mm,28.702mm) on BOT And SMT Small Component R81-R0603 (108.701mm,34.29mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8748.094mil|Location2.X=8755.761mil|Location1.Y=6090.428mil|Location2.Y=6098.095mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8748.094mil|Location2.X=8755.761mil|Location1.Y=6090.428mil|Location2.Y=6098.095mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component R37-R0603 (108.875mm,34.443mm) on BOT And SMT Small Component R81-R0603 (108.701mm,34.29mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8809.288mil|Location2.X=8820.538mil|Location1.Y=6085.006mil|Location2.Y=6096.256mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8809.288mil|Location2.X=8820.538mil|Location1.Y=6085.006mil|Location2.Y=6096.256mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component R37-R0603 (108.875mm,34.443mm) on BOT And Component J5-TC2050-IDC-FP (107mm,28.702mm) on BOT </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8709.889mil|Location2.X=8721.139mil|Location1.Y=6203.542mil|Location2.Y=6214.792mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8709.889mil|Location2.X=8721.139mil|Location1.Y=6203.542mil|Location2.Y=6214.792mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between Component P4-Header 2X2 (105.664mm,35.433mm) on TOP And Small Component P5-Header 2 (108.637mm,38.331mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6543.175mil|Location2.X=6550.841mil|Location1.Y=7653.33mil|Location2.Y=7660.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6543.175mil|Location2.X=6550.841mil|Location1.Y=7653.33mil|Location2.Y=7660.997mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component R1-R0402 (51.57mm,73.99mm) on TOP And SMT Small Component R2-R0402 (52.57mm,73.99mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.174mil|Location2.X=6798.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.174mil|Location2.X=6798.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component R3-R0402 (57.869mm,74.016mm) on TOP And SMT Small Component R4-R0402 (58.869mm,74.016mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7239.672mil|Location2.X=7247.339mil|Location1.Y=6888.844mil|Location2.Y=6896.511mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7239.672mil|Location2.X=7247.339mil|Location1.Y=6888.844mil|Location2.Y=6896.511mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component R6-R0402 (69.261mm,54.572mm) on TOP And SMT Small Component R8-R0402 (70.261mm,54.572mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5210.02mil|Location2.X=5217.686mil|Location1.Y=5915.838mil|Location2.Y=5923.504mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5210.02mil|Location2.X=5217.686mil|Location1.Y=5915.838mil|Location2.Y=5923.504mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component TP2-Test Point (18.753mm,26.941mm) on TOP And BGA Component U3-MT41K128M16JT-125:K (22.975mm,34.72mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6666.174mil|Location2.X=6673.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6666.174mil|Location2.X=6673.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 0.254mm) Between SMT Small Component R5-R0402 (54.694mm,74.016mm) on TOP And SMT Small Component R7-R0402 (55.694mm,74.016mm) on TOP </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDM5RIF3BE1CULPUXR0V2VBYXXRFWZOCM1D4IS0DLM5LZNHFV3TTWE"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Short-Circuit Constraint (Allowed=No) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6842.917mil|Location2.X=6857.582mil|Location1.Y=7217.257mil|Location2.Y=7231.922mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6842.917mil|Location2.X=6857.582mil|Location1.Y=7217.257mil|Location2.Y=7231.922mil|Absolute=True">Short-Circuit Constraint: Between Track (59.704mm,62.753mm)(60.949mm,62.753mm) on TOP And Pad U1-T8(59.704mm,62.753mm) on TOP Location : [X = 173.996mm][Y = 183.505mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6841.508mil|Location2.X=6858.13mil|Location1.Y=7179.176mil|Location2.Y=7195.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6841.508mil|Location2.X=6858.13mil|Location1.Y=7179.176mil|Location2.Y=7195.798mil|Absolute=True">Short-Circuit Constraint: Between Track (59.704mm,61.753mm)(59.876mm,61.925mm) on TOP And Pad U1-T7(59.704mm,61.753mm) on TOP Location : [X = 173.985mm][Y = 182.562mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6849.808mil|Location2.X=6856.212mil|Location1.Y=7187.476mil|Location2.Y=7193.88mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6849.808mil|Location2.X=6856.212mil|Location1.Y=7187.476mil|Location2.Y=7193.88mil|Absolute=True">Short-Circuit Constraint: Between Track (59.876mm,61.925mm)(61.053mm,61.925mm) on TOP And Pad U1-T7(59.704mm,61.753mm) on TOP Location : [X = 174.066mm][Y = 182.643mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6802.138mil|Location2.X=6818.76mil|Location1.Y=7214.012mil|Location2.Y=7230.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6802.138mil|Location2.X=6818.76mil|Location1.Y=7214.012mil|Location2.Y=7230.634mil|Absolute=True">Short-Circuit Constraint: Between Track (58.704mm,62.753mm)(59.151mm,62.306mm) on TOP And Pad U1-R8(58.704mm,62.753mm) on TOP Location : [X = 172.985mm][Y = 183.447mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDORKEUAMDCLGEB2RQUYCP4JGEKD5VXUXYQFGCTMJJZ2T41HPKKOFH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Matched Lengths(Tolerance=2.032mm) (InNetClass('ADC_LVDS'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True">Matched Net Lengths: Between Net FR_P And Net DCO_P Length:58.762mm is not within 2.032mm tolerance of Length:65.016mm (4.222mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True">Matched Net Lengths: Between Net FR_N And Net DCO_P Length:58.747mm is not within 2.032mm tolerance of Length:65.016mm (4.237mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True">Matched Net Lengths: Between Net 2B_P And Net DCO_P Length:62.432mm is not within 2.032mm tolerance of Length:65.016mm (0.551mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True">Matched Net Lengths: Between Net 2B_N And Net DCO_P Length:62.432mm is not within 2.032mm tolerance of Length:65.016mm (0.551mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True">Matched Net Lengths: Between Net 2A_P And Net DCO_P Length:60.254mm is not within 2.032mm tolerance of Length:65.016mm (2.73mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6770mil|Location2.Y=7490.5mil|Absolute=True">Matched Net Lengths: Between Net 2A_N And Net DCO_P Length:58.966mm is not within 2.032mm tolerance of Length:65.016mm (4.018mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6662mil|Location2.Y=7513mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6662mil|Location2.Y=7513mil|Absolute=True">Matched Net Lengths: Between Net 1B_N And Net DCO_P Length:62.223mm is not within 2.032mm tolerance of Length:65.016mm (0.761mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6567mil|Location2.Y=7613mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4697.528mil|Location2.X=6384.235mil|Location1.Y=6567mil|Location2.Y=7613mil|Absolute=True">Matched Net Lengths: Between Net 1A_N And Net DCO_P Length:62.742mm is not within 2.032mm tolerance of Length:65.016mm (0.241mm short) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDFNS40L1WUAD4G5VEXPREUC1WR35KZ11S5PR5XPAAMFSAVEMYNDK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Matched Lengths(Tolerance=1.524mm) (InNetClass('DDR3_BANK1'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5317mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=7036.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5317mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=7036.865mil|Absolute=True">Matched Net Lengths: Between Net dm1 And Net DDR3_DQ11 Length:54.871mm is not within 1.524mm tolerance of Length:57.102mm (0.706mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5296.677mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=7076.235mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5296.677mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=7076.235mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ15 And Net DDR3_DQ11 Length:52.775mm is not within 1.524mm tolerance of Length:57.102mm (2.803mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5085.6mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=6997.495mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5085.6mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=6997.495mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ10 And Net DDR3_DQ11 Length:54.896mm is not within 1.524mm tolerance of Length:57.102mm (0.682mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5067.4mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=6997.495mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5067.4mil|Location2.X=6440mil|Location1.Y=5875.758mil|Location2.Y=6997.495mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ8 And Net DDR3_DQ11 Length:55.366mm is not within 1.524mm tolerance of Length:57.102mm (0.212mm short) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDOK5ZAZYJSUSSJUAZQ4EH32LEDHRMFCQKPK51UPEW10VL5YP0YSPP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Matched Lengths(Tolerance=1.524mm) (InNetClass('DDR3_BANK0'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5159.6mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7194.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5159.6mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7194.345mil|Absolute=True">Matched Net Lengths: Between Net dm0 And Net DDR3_DQ7 Length:48.489mm is not within 1.524mm tolerance of Length:52.78mm (2.767mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5264.5mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5264.5mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQS_0_P And Net DDR3_DQ7 Length:49.364mm is not within 1.524mm tolerance of Length:52.78mm (1.892mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5274.5mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5274.5mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQS_0_N And Net DDR3_DQ7 Length:49.567mm is not within 1.524mm tolerance of Length:52.78mm (1.689mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5339.805mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5339.805mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ6 And Net DDR3_DQ7 Length:49.982mm is not within 1.524mm tolerance of Length:52.78mm (1.274mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5397.258mil|Location2.X=6455mil|Location1.Y=5933.078mil|Location2.Y=7194.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5397.258mil|Location2.X=6455mil|Location1.Y=5933.078mil|Location2.Y=7194.345mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ5 And Net DDR3_DQ7 Length:50.473mm is not within 1.524mm tolerance of Length:52.78mm (0.782mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5308.173mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5308.173mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ4 And Net DDR3_DQ7 Length:49.791mm is not within 1.524mm tolerance of Length:52.78mm (1.465mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5419.529mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5419.529mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ3 And Net DDR3_DQ7 Length:49.464mm is not within 1.524mm tolerance of Length:52.78mm (1.792mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5330.444mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5330.444mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ2 And Net DDR3_DQ7 Length:50.16mm is not within 1.524mm tolerance of Length:52.78mm (1.096mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5227.6mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5227.6mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7154.975mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ1 And Net DDR3_DQ7 Length:50.174mm is not within 1.524mm tolerance of Length:52.78mm (1.082mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5195.6mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7194.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5195.6mil|Location2.X=6419mil|Location1.Y=5977.948mil|Location2.Y=7194.345mil|Absolute=True">Matched Net Lengths: Between Net DDR3_DQ0 And Net DDR3_DQ7 Length:48.666mm is not within 1.524mm tolerance of Length:52.78mm (2.589mm short) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID5L31UJU1JK4IHMTKEZUHOB3PKIMXXLXXBHCXHXJ2UGYCD5EZPCVH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Matched Lengths(Tolerance=0.254mm) (InNetClass('P1_Signals'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6782mil|Location2.X=8296.472mil|Location1.Y=6705.039mil|Location2.Y=7625.824mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6782mil|Location2.X=8296.472mil|Location1.Y=6705.039mil|Location2.Y=7625.824mil|Absolute=True">Matched Net Lengths: Between Net NetP1_23 And Net NetP1_19 Length:64.541mm is not within 0.254mm tolerance of Length:64.873mm (0.078mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6555.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6555.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NetP1_29 And Net NetP1_19 Length:59.794mm is not within 0.254mm tolerance of Length:64.873mm (4.825mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8436.236mil|Location1.Y=6449.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8436.236mil|Location1.Y=6449.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NetP1_34 And Net NetP1_19 Length:60.152mm is not within 0.254mm tolerance of Length:64.873mm (4.467mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8436.236mil|Location1.Y=6545.5mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8436.236mil|Location1.Y=6545.5mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NetP1_30 And Net NetP1_19 Length:62.939mm is not within 0.254mm tolerance of Length:64.873mm (1.68mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6645.5mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6645.5mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NetP1_26 And Net NetP1_19 Length:60.474mm is not within 0.254mm tolerance of Length:64.873mm (4.145mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8296.472mil|Location1.Y=6655.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8296.472mil|Location1.Y=6655.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NetP1_25 And Net NetP1_19 Length:62.627mm is not within 0.254mm tolerance of Length:64.873mm (1.992mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8436.236mil|Location1.Y=6696.5mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6799.057mil|Location2.X=8436.236mil|Location1.Y=6696.5mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NetP1_24 And Net NetP1_19 Length:62.984mm is not within 0.254mm tolerance of Length:64.873mm (1.635mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6743mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7565.362mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6743mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7565.362mil|Absolute=True">Matched Net Lengths: Between Net NetP1_18 And Net NetP1_19 Length:64.301mm is not within 0.254mm tolerance of Length:64.873mm (0.318mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7576.388mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7576.388mil|Absolute=True">Matched Net Lengths: Between Net NetP1_17 And Net NetP1_19 Length:63.675mm is not within 0.254mm tolerance of Length:64.873mm (0.944mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NB And Net NetP1_19 Length:58.543mm is not within 0.254mm tolerance of Length:64.873mm (6.076mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net NA And Net NetP1_19 Length:57.73mm is not within 0.254mm tolerance of Length:64.873mm (6.889mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6759.685mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net PB And Net NetP1_19 Length:60.452mm is not within 0.254mm tolerance of Length:64.873mm (4.167mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net PA And Net NetP1_19 Length:60.455mm is not within 0.254mm tolerance of Length:64.873mm (4.164mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6710mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6710mil|Location2.X=8296.472mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net SB And Net NetP1_19 Length:60.314mm is not within 0.254mm tolerance of Length:64.873mm (4.305mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6805.039mil|Location2.Y=7536.153mil|Absolute=True">Matched Net Lengths: Between Net SA And Net NetP1_19 Length:60.095mm is not within 0.254mm tolerance of Length:64.873mm (4.524mm short) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDNJCWLHH44VS3K5LOSDJIJ1TXCHFWLWS3YOFNPNBGER2L034AU4OD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Matched Lengths(Tolerance=0.254mm) (InNetClass('PULSER'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6995.5mil|Location2.Y=7487mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6995.5mil|Location2.Y=7487mil|Absolute=True">Matched Net Lengths: Between Net NB And Net PA Length:58.543mm is not within 0.254mm tolerance of Length:60.455mm (1.658mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6995.5mil|Location2.Y=7487mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6995.5mil|Location2.Y=7487mil|Absolute=True">Matched Net Lengths: Between Net NA And Net PA Length:57.73mm is not within 0.254mm tolerance of Length:60.455mm (2.471mm short) </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6946.5mil|Location2.Y=7487mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6720.315mil|Location2.X=8436.236mil|Location1.Y=6946.5mil|Location2.Y=7487mil|Absolute=True">Matched Net Lengths: Between Net SA And Net PA Length:60.095mm is not within 0.254mm tolerance of Length:60.455mm (0.106mm short) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDKZWJYMG4KMIZJJRUQHM22IZRJR4DKTCYUS324MQKUKXQ5OXJHYO"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=0.127mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6845.385mil|Location2.X=6849.719mil|Location1.Y=7222.423mil|Location2.Y=7226.757mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6845.385mil|Location2.X=6849.719mil|Location1.Y=7222.423mil|Location2.Y=7226.757mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.127mm) Between Track (59.704mm,62.753mm)(60.949mm,62.753mm) on TOP And Pad U1-T8(59.704mm,62.753mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6845.385mil|Location2.X=6849.719mil|Location1.Y=7183.053mil|Location2.Y=7187.387mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6845.385mil|Location2.X=6849.719mil|Location1.Y=7183.053mil|Location2.Y=7187.387mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.127mm) Between Track (59.704mm,61.753mm)(59.876mm,61.925mm) on TOP And Pad U1-T7(59.704mm,61.753mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6850.676mil|Location2.X=6855.009mil|Location1.Y=7188.344mil|Location2.Y=7192.677mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6850.676mil|Location2.X=6855.009mil|Location1.Y=7188.344mil|Location2.Y=7192.677mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.127mm) Between Track (59.876mm,61.925mm)(61.053mm,61.925mm) on TOP And Pad U1-T7(59.704mm,61.753mm) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6806.015mil|Location2.X=6810.349mil|Location1.Y=7222.423mil|Location2.Y=7226.757mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-master\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6806.015mil|Location2.X=6810.349mil|Location1.Y=7222.423mil|Location2.Y=7226.757mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.127mm) Between Track (58.704mm,62.753mm)(59.151mm,62.306mm) on TOP And Pad U1-R8(58.704mm,62.753mm) on TOP </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

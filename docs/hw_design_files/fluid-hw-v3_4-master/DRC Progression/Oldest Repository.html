@@ -1,0 +1,476 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD16\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">3/7/2019</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">4:59:46 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:23</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc" class="file"><acronym title="C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc">C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">12</td></tr>
+</table>
+</td>
+</table><a name="IDG45I3APHOUM4P3A1W1CM5OKTYHQQ2VO5JTNCSGOQHIADZBWYLH5G"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJAWQQ0LJ5CTLLENYCRIFSQP5BGAPZ1LNKMYV1TG4FXMHSOTDQFB">Board Clearance Constraint (Gap=0mil) ((OnLayer('Top Overlay')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDF4YINBXJNL3EPSS4F3UOOFT2FLS0CHCUHYW5JOJIERGY2GTKQI2J">Board Clearance Constraint (Gap=0mil) (All)</a></td>
+<td class="column2">5</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVANED1HBUTM0JJ2Z4SVLQIRD423FXASCYIHVVCSXRVEMPCP1J5P">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDP4514EGBXA4VELYUNHU2AOJ3HPAQEIUIOAQ3IALSBOZHVSD0OMVB">Assembly Testpoint Usage (Valid =One Required, Allow multiple per net=No) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXAKH2VLW4DTKLKHE5F1EMFR54BQY0X1CUQIHNHCYQWC1HHO2TOXN">Assembly Testpoint Style (Under Component=Yes) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRMO221XVXQONFHWFREIVSNTLM2GVXHTDDYZWWHNRECP21XB3WHD">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDM4TVVPCZGM2LN14W4GFKHO2YYHM3VR0D2NQ2XFNMRFPTOCSCKJEC">Silk to Silk (Clearance=10mil) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDI2Q1OFY2BK5OHMZK3TM1P3ZOZCWDKFONR0OSLLGNNXG4GNHTN4WN">Silk To Solder Mask (Clearance=10mil) (Disabled)(IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHTBWKVCCQXVEMX2KSMTRT1OXOM3ZJ3WWS4BQGJLCQ4DQWCIJ2GPH">Minimum Solder Mask Sliver (Gap=3mil) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5KF2ZVVF2UWRIYTSXFORFIEGSIZL3OGHH1X3ZLD4KR0JS0PVJ5IH">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUOP30W3FMSFYB5ZCOQVIYI5KYKEUW5IR1QAEQKTH5TKBAQMNMS">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYXMUHE0JGWY05LG3WMSWBV3OBYMWKGTBZ131RNVTJMNAA234OB">Fabrication Testpoint Usage (Valid =One Required, Allow multiple per net=No) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOQFS5XT5HEXBI45QX2FJFSHLHBIR13PGZDCDAFKZR13TXHG2OR2E">Fabrication Testpoint Style (Under Component=Yes) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDH4ISXL0YLLODH23V4HDDYMZPYNJULVLXIZGZP0PUH35EPDMSEH1J">Hole Size Constraint (Min=7.5mil) (Max=160mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMNL2BE3U2U0SNPN2VQBYSPPEVL4OW3B3NFB2PUD0FKLB001GANXL">Component Clearance Constraint ( Horizontal Gap = 10mil, Vertical Gap = 5mil ) (All),(All) </a></td>
+<td class="column2">5</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDF3NPC4G13NJ5E033CEUQ0BYZXPBLNU54QG2QBPDJJET1FBU13TME">Room FPGA_BOOT (Bounding Region = (7181mil, 7137mil, 7786mil, 7652mil) (Disabled)(InComponentClass('FPGA_BOOT'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDT0FHE3LQTBCVEVELLN4R5K244JB4GGN0ZVWFFACET3G00PPB3TNC">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAV3ZVRZ4PQ5TK3M55RY5E0ZCBD4Y4FDLBTGGA3ONSMQV1EWV32TE">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAMFYN0KC1P0TDBBUOMG0TCYKGECOAQAI4HDA3CEZENMJ03KJX5H">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=15mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0N12TVQD43VXL5O4VJW3XFOPFFJSIPDC5XJTQLGQKJYRPC5R3DBL">Matched Lengths(Tolerance=80mil) (InNetClass('ADC_LVDS'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWWUAXXSRFCGKJDEQTVT2INKPYHB2DYLICBVTQ4PZ4EGIJXDUDOQL">Matched Lengths(Tolerance=20mil) ((InDifferentialPair('DDR3_DQS_0') OR InDifferentialPair('DDR3_DQS_1') OR InDifferentialPair('DDRCK')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDB22X2CRZM4ZLJE3GLEQ12GKD0PHHTNPZCKAZ54E00FVXLUQDHIPE">Matched Lengths(Tolerance=60mil) (InNetClass('DDR3_BANK1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDP2FXO3NIQX14OHRN42EFPQ5KCDEOEEI4MZOVZ4IU2PRNLIJH5DEP">Matched Lengths(Tolerance=60mil) (InNetClass('DDR3_BANK0'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDF3JFZ410JS0134YQXDJAG3UHJYDHJNKL5KQFJIFF2UEKD4TNHWO">Matched Lengths(Tolerance=465mil) (InNetClass('DDR3_ADDR_CONTROL'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLGBMRTTJH52YDWP0QWONUJYYQM1NV5NZA5HU3SPU5YA4KZQT151N">Matched Lengths(Tolerance=10mil) (InNetClass('P1_Signals'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDL0V2CKSK5XKFH23MSXP1TYYAS1RCHZ4SXLROIMJA0RZX5QIBVEM">Matched Lengths(Tolerance=10mil) (InNetClass('JTAG'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDW00ZRCJZJV31B3KNP04GY0LPVTRMPBJURBEIHM22XBKK0HTGEML">Matched Lengths(Tolerance=10mil) (InNetClass('PULSER'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2BLCGA5IOLG0BGZZGO0AP2HDQJ2WMOZYKPKJUXLU3J1RSD0SGO2">Width Constraint (Min=5mil) (Max=100mil) (Preferred=5mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBP3LJPB4NJKWDH5GOB1FJUFP4P1ABG1WLFCCEJBF4410SWDSO0BD">Width Constraint (Min=95.00ohms) (Max=105.0ohms) (Preferred=100.0ohms) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDV5ELFSZTHJT0EKNRODFOA41WGDG40TJDSZQF4OPLPE0IVUICIA0K">Width Constraint (Min=5mil) (Max=100mil) (Preferred=10mil) ((InNet('DDR1V35') OR InNet('VCC0V95') OR InNet('VCC1V8') OR InNet('VCC2V5') OR InNet('VCC3V3') OR InNet('VCC5V0') OR InNet('GND')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDT4FUGFSEBJ0CB2HU2JTS21OLZDGHSDAMZEJSGSHM55IX1CTYIOCE">Width Constraint (Min=6.8mil) (Max=12mil) (Preferred=7mil) ((InNetClass('DDR3_ADDR_CONTROL') OR InNetClass('DDR3_BANK0') OR InNetClass('DDR3_BANK1')))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEVKNW0QGKH3SEISK50K4WAK14D2UZ4D5SBYN4DFR0LGIIMAXVCOB">Clearance Constraint (Gap=5mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNOEDX4ABCQ3LJ0UV5FYU3JG3WH5BCH5BNI4DO5CWER01ZVD0QNAP">Clearance Constraint (Gap=5mil) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDI1NOC0FGODDHHFE0RRYSQWXZZMRDRNJNQ2QXUVGDKCULQ1YDVTTB">Clearance Constraint (Gap=10mil) (Disabled)(InNetClass('DDR3_ADDR_CONTROL')),(InNetClass('DDR3_ADDR_CONTROL'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMJDMDO52YXCTJQXRVIZONIUDKO1E1A2OSPHSUDFQQR45GETHZD4G">Clearance Constraint (Gap=10mil) (Disabled)(InNetClass('DDR3_BANK1')),(InNetClass('DDR3_BANK1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRFIAPJEQUW4WBVOCDBQG3UQDSNZ0BWJJULUMTRIJIOWY5AQBMNJ">Clearance Constraint (Gap=10mil) (Disabled)(InNetClass('DDR3_BANK0')),(InNetClass('DDR3_BANK0'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDYB4TJYHP144PCW4OA14EWRVBBJ2TBVFROTFUOFHML3OXGLHBOFLL">Room power_dig (Bounding Region = (4394mil, 4661mil, 6723mil, 6062mil) (InComponentClass('power_dig'))</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMM0UOVY20PRHJNTMAPTLXPWOPIN1JLYA5AYAC2DJ5EK42EOXAYPM">Matched Lengths(Tolerance=10mil) (InNetClass('Spare_Header'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">12</td>
+</tr>
+</table><br><a name="IDF4YINBXJNL3EPSS4F3UOOFT2FLS0CHCUHYW5JOJIERGY2GTKQI2J"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Board Clearance Constraint (Gap=0mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4784.23mil|Location2.Y=4814.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4784.23mil|Location2.Y=4814.625mil|Absolute=True">Board Outline Clearance(Outline Edge): (4.975mil &lt; 20mil) Between Arc (3950mil,50mil) on BOT And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4784.23mil|Location2.Y=4814.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8483.888mil|Location2.X=8505.138mil|Location1.Y=4784.23mil|Location2.Y=4814.625mil|Absolute=True">Board Outline Clearance(Outline Edge): (4.975mil &lt; 20mil) Between Arc (3950mil,50mil) on TOP And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4573.849mil|Location2.X=4601.969mil|Location1.Y=7739.097mil|Location2.Y=7760.347mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4573.849mil|Location2.X=4601.969mil|Location1.Y=7739.097mil|Location2.Y=7760.347mil|Absolute=True">Board Outline Clearance(Outline Edge): (8.556mil &lt; 20mil) Between Text "FID6" (159mil,2966mil) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8311.776mil|Location2.X=8339.896mil|Location1.Y=7740.397mil|Location2.Y=7761.647mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8311.776mil|Location2.X=8339.896mil|Location1.Y=7740.397mil|Location2.Y=7761.647mil|Absolute=True">Board Outline Clearance(Outline Edge): (5.957mil &lt; 20mil) Between Text "FID5" (3897mil,2969mil) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8312.995mil|Location2.X=8341.115mil|Location1.Y=4747.375mil|Location2.Y=4768.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8312.995mil|Location2.X=8341.115mil|Location1.Y=4747.375mil|Location2.Y=4768.625mil|Absolute=True">Board Outline Clearance(Outline Edge): (8mil &lt; 20mil) Between Text "FID4" (3898mil,8mil) on Bottom Overlay And Board Edge </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDRMO221XVXQONFHWFREIVSNTLM2GVXHTDDYZWWHNRECP21XB3WHD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Net Antennae (Tolerance=0mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6732.626mil|Location2.X=6773.63mil|Location1.Y=7109.664mil|Location2.Y=7172.789mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6732.626mil|Location2.X=6773.63mil|Location1.Y=7109.664mil|Location2.Y=7172.789mil|Absolute=True">Net Antennae: Via (2252.126mil,2372.164mil) from TOP to BOT </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDMNL2BE3U2U0SNPN2VQBYSPPEVL4OW3B3NFB2PUD0FKLB001GANXL"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Component Clearance Constraint ( Horizontal Gap = 10mil, Vertical Gap = 5mil ) (All),(All) </th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6543.175mil|Location2.X=6550.841mil|Location1.Y=7653.33mil|Location2.Y=7660.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6543.175mil|Location2.X=6550.841mil|Location1.Y=7653.33mil|Location2.Y=7660.997mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 10mil) Between SMT Small Component R1-R0402 (2030.315mil,2913mil) on TOP And SMT Small Component R2-R0402 (2069.685mil,2913mil) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.174mil|Location2.X=6798.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6791.174mil|Location2.X=6798.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 10mil) Between SMT Small Component R3-R0402 (2278.314mil,2914mil) on TOP And SMT Small Component R4-R0402 (2317.685mil,2914.001mil) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7239.672mil|Location2.X=7247.339mil|Location1.Y=6888.844mil|Location2.Y=6896.511mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7239.672mil|Location2.X=7247.339mil|Location1.Y=6888.844mil|Location2.Y=6896.511mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 10mil) Between SMT Small Component R6-R0402 (2726.828mil,2148.514mil) on TOP And SMT Small Component R8-R0402 (2766.199mil,2148.515mil) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5210.02mil|Location2.X=5217.686mil|Location1.Y=5915.838mil|Location2.Y=5923.504mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5210.02mil|Location2.X=5217.686mil|Location1.Y=5915.838mil|Location2.Y=5923.504mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 10mil) Between SMT Small Component TP2-Test Point (738.297mil,1060.656mil) on TOP And BGA Component U3-MT41K128M16JT-125:K (904.523mil,1366.911mil) on TOP </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6666.174mil|Location2.X=6673.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6666.174mil|Location2.X=6673.841mil|Location1.Y=7654.33mil|Location2.Y=7661.997mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 10mil) Between SMT Small Component R5-R0402 (2153.315mil,2914mil) on TOP And SMT Small Component R7-R0402 (2192.685mil,2914mil) on TOP </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDYB4TJYHP144PCW4OA14EWRVBBJ2TBVFROTFUOFHML3OXGLHBOFLL"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Room power_dig (Bounding Region = (4394mil, 4661mil, 6723mil, 6062mil) (InComponentClass('power_dig'))</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4394mil|Location2.X=7355.717mil|Location1.Y=4661mil|Location2.Y=6062mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\daker\OneDrive\Desktop\Gitlab\fluid-hw-v3_4-8f3f2dc8640bf827cbb5c93fee1af64b58c943dc\board\fluid_0003.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4394mil|Location2.X=7355.717mil|Location1.Y=4661mil|Location2.Y=6062mil|Absolute=True">Room Definition: Between SMT Small Component R78-R0402 (2821.315mil,511mil) on BOT And Room power_dig (Bounding Region = (4394mil, 4661mil, 6723mil, 6062mil) (InComponentClass('power_dig')) </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
