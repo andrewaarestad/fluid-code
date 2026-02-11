@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-navbar >
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Meters</ion-title>
+    <ion-buttons end>
+      <button (click)="addMeter()" clear class="nav-clear-btn">
+        <ion-icon class="menu-icon-btn" name="add"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<style>
+  .padded-icon {
+    padding-top:10px;
+  }
+</style>
+
+<ion-content>
+  <ion-refresher (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <ion-list *ngIf="meters.length">
+    <button
+      ion-item
+      *ngFor="let meter of meters"
+      (click)="meterSelected(meter)"
+      class="clickable-item">
+      <!-- <ion-badge item-left favorite *ngIf="meter.online"> </ion-badge>
+      <ion-badge item-left danger *ngIf="!meter.online"> </ion-badge> -->
+      <ion-icon color="favorite" name="checkmark-circle" item-left *ngIf="meter.online" class="padded-icon"></ion-icon>
+      <ion-icon color="danger" name="alert" item-left *ngIf="!meter.online" class="padded-icon"></ion-icon>
+      {{meter.name}}
+      <!-- Need to hide button on iOS because it generates its own  -->
+      <ion-icon name="arrow-forward" item-right hideWhen="ios"></ion-icon>
+    </button>
+  </ion-list>
+  <!-- <h2 *ngIf="!meters.length">Testing</h2> -->
+  <ion-grid *ngIf="!meters.length && !isLoading" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon color="primary" name="water" class="icon-focus"></ion-icon>
+        <h2>No meters yet.</h2>
+        <div padding>
+          <button ion-button (click)="addMeter()">Add Meter</button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

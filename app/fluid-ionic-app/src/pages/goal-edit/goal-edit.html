@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title *ngIf="!isNewGoal">Edit Goal</ion-title>
+    <ion-title *ngIf="isNewGoal">Add Goal</ion-title>
+    <ion-buttons end>
+      <button (click)="submitGoalUpdates()" clear class="nav-clear-btn" [disabled]="!edit.valid">
+         Save
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content>
+  <form [formGroup]="edit">
+    <ion-list>
+      <ion-list-header>
+        Details
+        <span item-right>{{meter.name}}</span>
+      </ion-list-header>
+      <ion-item>
+        <ion-label floating>Name</ion-label>
+        <ion-input type="text" formControlName="name" clearInput></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label floating>Target (gallons)</ion-label>
+        <ion-input formControlName="target"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label>Time Period</ion-label>
+        <ion-select formControlName="timePeriod">
+          <ion-option value="day">Day</ion-option>
+          <ion-option value="week">Week</ion-option>
+          <ion-option value="month">Month</ion-option>
+          <ion-option value="year">Year</ion-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+  </form>
+
+  <ion-footer *ngIf="!isNewGoal">
+    <div>
+      <button ion-button center color="danger" clear (click)="deleteGoalConfirmation()">Remove Goal</button>
+    </div>
+  </ion-footer>
+</ion-content>

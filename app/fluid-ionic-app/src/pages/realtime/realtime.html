@@ -1,0 +1,94 @@
+<ion-header>
+
+  <ion-navbar>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title text-center>Realtime Flow</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content class="realtime">
+  <!-- If meter is offline -->
+  <ion-grid *ngIf="!isMeterOnline" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="wifi" class="icon-focus"></ion-icon>
+        <h2>Meter is offline.</h2>
+        <p>To view realtime meter data, ensure that it is properly connected to WiFi.</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- If meter is offline -->
+  <ion-grid *ngIf="isMeterUnreachable" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="pulse" class="icon-focus"></ion-icon>
+        <h2>Oops, we've lost the pulse!</h2>
+
+        <ion-list>
+          <ion-list-header>
+            Let's troubleshoot this together:
+          </ion-list-header>
+          <ion-item text-wrap>
+            You need to be on the same WiFi network as the meter in order to see the realtime graph.
+          </ion-item>
+          <ion-item text-wrap>
+            If you're on the same WiFi network and it still isn't working, try restarting your meter by unplugging &
+            plugging it back in.
+          </ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- If meter is offline -->
+  <ion-grid *ngIf="!isRealtimeSupported" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="alert" class="icon-focus"></ion-icon>
+        <h2>Realtime mode unsupported.</h2>
+        <p>You must use one of the FLUID mobile apps to view realtime data.</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- If meter is online -->
+  <div *ngIf="showChart">
+    <div class="chart-cont" padding-vertical padding-right>
+      <div id="chart"></div>
+    </div>
+    <div>
+      <ion-list>
+        <ion-list-header>
+          Flow Information
+        </ion-list-header>
+        <ion-item>
+          <ion-note>Current Flow</ion-note>
+          <span item-right>{{currentFlowRate}} gal / min</span>
+        </ion-item>
+        <ion-item>
+          <ion-note>Accumulator</ion-note>
+          <span item-right>{{currentAccumulator}}</span>
+        </ion-item>
+        <ion-item>
+          <ion-note>Signal Strength</ion-note>
+          <span item-right>{{currentSignalStrength}}</span>
+        </ion-item>
+        <ion-item>
+          <ion-note>Current Temperature</ion-note>
+          <span item-right>{{currentTemperature}} &#176;F</span>
+        </ion-item>
+
+        <!--<button ion-item (click)="updateZeroPoint()" class="clickable-item">-->
+        <!--Reset-->
+        <!--</button>-->
+
+
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

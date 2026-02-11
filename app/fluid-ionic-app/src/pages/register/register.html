@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-navbar primary>
+    <button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Register</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="register" (submit)="submitRegistration($event)">
+    <ion-item>
+      <ion-label floating>Email</ion-label>
+      <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label floating>First Name</ion-label>
+      <ion-input type="text" formControlName="firstName"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label floating>Last Name</ion-label>
+      <ion-input type="text" formControlName="lastName"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label floating>Password (six character minimum)</ion-label>
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+    <br>
+    <br>
+
+    <!-- <div *ngIf="password.dirty && !password.valid">
+       <p *ngIf="password.errors.minlength">
+          Your password needs to be at least 6 characters.
+       </p>
+    </div> -->
+    <div padding>
+      <ion-item no-lines>
+        <ion-label text-wrap >I agree to FLUID's <a onclick="window.open('http://www.fluidwatermeter.com/terms', '_system', 'location=no');">Terms of Service</a>
+          and <a onclick="window.open('http://www.fluidwatermeter.com/privacy', '_system', 'location=no');">Privacy Policy.</a></ion-label>
+        <ion-checkbox color="primary" formControlName="acceptTerms"></ion-checkbox>
+      </ion-item>
+      <br>
+      <button ion-button center type="submit" [disabled]="!register.valid">Submit</button>
+    </div>
+  </form>
+</ion-content>

@@ -1,0 +1,87 @@
+<!--
+  Generated template for the MeterSetupPage page.
+
+  See http://ionicframework.com/docs/v2/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar primary>
+    <ion-title>New Meter Setup</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding class="meter-setup">
+  <ion-slides #setupSlider (ionSlideDidChange)="onSlideChanged()">
+
+    <ion-slide>
+      <h2 class="slide-title">Let's get your meter setup!</h2>
+      <p>It's four quick steps that should only take a minute.</p>
+      <!-- <p>Before beginning, ensure that you are connected to mobile data.</p> -->
+      <br>
+      <button ion-button (click)="goToSlide(1)">Get Started</button>
+    </ion-slide>
+
+    <ion-slide>
+      <h2 class="slide-title">Step 1</h2>
+      <p>Put the meter in "setup" mode by pressing and holding the "setup" button until the LED light flashes blue.</p>
+      <br>
+      <button ion-button (click)="goToSlide(2)">Done</button>
+    </ion-slide>
+
+    <ion-slide>
+      <h2 class="slide-title">Step 2</h2>
+      <p>Connect phone to the WiFi network that the meter will create in "setup" mode.</p>
+      <p>The WiFi network will be named "FLUID-XXXX."</p>
+      <br>
+      <!-- Disable button until the user connects to the device's WiFi -->
+      <!-- (which will set the meterID) -->
+      <button ion-button (click)="goToSlide(3)" [disabled]="!particleId">Done</button>
+    </ion-slide>
+
+    <ion-slide>
+      <h2 class="slide-title">Step 3</h2>
+      <p>Choose the WiFi network that you want the meter to be connected to going forward.</p>
+      <form [formGroup]="networkSelection" (submit)="connectMeterToNetwork($event)">
+        <ion-item>
+          <ion-label>WiFi Network</ion-label>
+          <ion-select formControlName="network" [(ngModel)]="networkSSID" (ionChange)="selectNetwork(networkSSID)" [disabled]="!wifiNetworks.length">
+            <ion-option *ngFor="let network of wifiNetworks" value="{{network.ssid}}" >{{network.ssid}}</ion-option>
+          </ion-select>
+        </ion-item>
+        <ion-item [hidden]="!networkPasswordRequired">
+          <ion-label>Password</ion-label>
+          <ion-input type="password" formControlName="password" text-right></ion-input>
+        </ion-item>
+        <div padding>
+          <button ion-button type="submit" [disabled]="!networkSelection.valid">Connect</button>
+        </div>
+      </form>
+    </ion-slide>
+
+    <ion-slide>
+      <h2 class="slide-title">Step 4</h2>
+      <p>Disconnect from the meter's WiFi network and reconnect to your regular WiFi or mobile data network.</p>
+      <br>
+      <button ion-button (click)="goToSlide(6)">Done</button>
+    </ion-slide>
+
+    <ion-slide>
+      <h2 class="slide-title">That's it!</h2>
+      <p>The meter will now restart and attempt to connect to the WiFi network
+        you supplied.</p>
+      <p>If it is able to connect successfully, the meter's LED light will be a
+        smooth light blue, with occassional flashes of yellow when it pushes up
+        meter readings to the FLUID Cloud.</p>
+      <p>If this does not happen, go back and restart the setup process.</p>
+      <br>
+      <button ion-button (click)="setupComplete()">Looks good!</button>
+      <br>
+      <br>
+      <button ion-button color="danger" (click)="goToSlide(0)">Something went wrong</button>
+    </ion-slide>
+
+  </ion-slides>
+</ion-content>

@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Sharing</ion-title>
+    <ion-buttons end>
+      <button (click)="addViewer()" clear class="nav-clear-btn">
+          <ion-icon name="add"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content>
+  <ion-list>
+    <ion-list-header>
+      Owner
+    </ion-list-header>
+    <ion-item>
+      <h3>{{meter.company.name}}</h3>
+      <p>{{meter.company.owner.email}}</p>
+    </ion-item>
+    <ion-list-header>
+      Viewers
+    </ion-list-header>
+    <ion-item *ngFor="let viewer of viewers; let i = index">
+      <h3>{{viewer.firstName}} {{viewer.lastName}}</h3>
+      <p>{{viewer.email}}</p>
+      <button ion-button clear color="danger" item-right (click)="removeViewer(viewer, i)">
+        Remove
+      </button>
+    </ion-item>
+  </ion-list>
+  <ion-grid *ngIf="!viewers.length && !isLoading">
+    <ion-row center>
+      <ion-col text-center>
+        <h6>This meter has not been shared with anyone yet.</h6>
+        <div padding>
+          <button ion-button block (click)="addViewer()">Add Viewer</button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid *ngIf="isLoading">
+    <ion-row center>
+      <ion-col text-center>
+        <h6>Loading...</h6>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

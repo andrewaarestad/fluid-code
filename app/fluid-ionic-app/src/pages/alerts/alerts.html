@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Alerts</ion-title>
+    <ion-buttons end>
+      <button (click)="addAlert()" clear class="nav-clear-btn">
+          <ion-icon class="menu-icon-btn" name="add"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<style>
+  .padded-icon {
+    padding-top:10px;
+  }
+</style>
+
+
+<ion-content>
+  <ion-list *ngIf="meter.alerts.length">
+    <button
+      ion-item
+      *ngFor="let alert of meter.alerts; let i = index"
+      (click)="alertSelected(alert, i)"
+      class="clickable-item">
+      <!-- <ion-badge item-left favorite *ngIf="meter.online"> </ion-badge>
+      <ion-badge item-left danger *ngIf="!meter.online"> </ion-badge> -->
+      <ion-icon favorite name="notifications" item-left *ngIf="alert.enabled" class="padded-icon"></ion-icon>
+      <ion-icon name="notifications-off" isActive="false" item-left *ngIf="!alert.enabled" class="padded-icon"></ion-icon>
+      {{alert.name}}
+      <!-- Need to hide button on iOS because it generates its own  -->
+      <ion-icon name="arrow-forward" item-right hideWhen="ios"></ion-icon>
+    </button>
+  </ion-list>
+  <!-- <h2 *ngIf="!meters.length">Testing</h2> -->
+  <ion-grid *ngIf="!meter.alerts.length" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="notifications" class="icon-focus"></ion-icon>
+        <h2>No alerts yet.</h2>
+        <p>Create an alert to be notified when there is a leak, continual water flow, low temperature, or other event!</p>
+        <div padding>
+          <button ion-button block (click)="addAlert()">Add Alert</button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

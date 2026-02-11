@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Goals</ion-title>
+    <ion-buttons end>
+      <button (click)="addGoal()" clear class="nav-clear-btn">
+        <ion-icon class="menu-icon-btn" name="add"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content class="goals">
+
+  <ion-refresher (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-card *ngFor="let goal of meter.goals; let i = index">
+    <ion-card-header>
+      {{goal.name}}
+      <span (click)="goalSelected(goal, i)" class="force-align-right">Edit</span>
+    </ion-card-header>
+    <ion-card-content class="card-padding" [ngClass]="{'overfilled': goal.progress_percentage > 1}">
+      <h2><span class="highlighted-data">{{(goal.progress_percentage) | percent:'1.1-1'}} used <span *ngIf="goal.timePeriod !== 'day'">this {{goal.timePeriod}}</span><span *ngIf="goal.timePeriod == 'day'"> today</span></span></h2>
+      <h2>{{((goal.progress_percentage || 0) * goal.target).toFixed(0)  | commaSeparatedNumber}} / {{goal.target  | commaSeparatedNumber}} {{units}}</h2>
+      <br>
+      <div class="progress-bar">
+        <span [ngStyle]="{'width': goal.progress_percentage | percent}"></span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid *ngIf="!meter.goals.length" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="trophy" class="icon-focus"></ion-icon>
+        <h2>No goals yet.</h2>
+        <p>Create a goal to track your water usage over time!</p>
+        <div padding>
+          <button ion-button block (click)="addGoal()">Add Goal</button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,25 @@
+// http://ionicframework.com/docs/v2/theming/
+
+
+// App Shared Imports
+// --------------------------------------------------
+// These are the imports which make up the design of this app.
+// By default each design mode includes these shared imports.
+// App Shared Sass variables belong in app.variables.scss.
+
+@import "app.utility.scss";
+@import "../pages/login/login";
+@import "../pages/register/register";
+@import "../pages/profile/profile";
+@import "../pages/meters/meters.scss";
+@import "../pages/meter-details/meter-details.scss";
+@import "../pages/meter-setup/meter-setup.scss";
+@import "../pages/meter-edit/meter-edit.scss";
+@import "../pages/realtime/realtime.scss";
+@import "../pages/historic/historic.scss";
+@import "../pages/alerts/alerts.scss";
+@import "../pages/goals/goals.scss";
+@import "../pages/sharing/sharing.scss";
+@import "../pages/alert-edit/alert-edit.scss";
+@import "../pages/goal-edit/goal-edit.scss";
+@import "../pages/tabs/tabs.scss";

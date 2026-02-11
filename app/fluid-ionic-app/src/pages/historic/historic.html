@@ -1,0 +1,89 @@
+<ion-header>
+
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Historic Flow Data</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content class="historic">
+
+
+  <ion-grid *ngIf="showLoadingMessage" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="more" class="icon-focus"></ion-icon>
+        <h2>Loading...</h2>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid *ngIf="showErrorMessage" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="warning" class="icon-focus"></ion-icon>
+        <h2>Error</h2>
+        <p>Sorry, there was an error retrieving your meter's historical data.  Please try again later.</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid *ngIf="showNoDataMessage" class="full-height">
+    <ion-row center class="full-height">
+      <ion-col text-center>
+        <ion-icon name="analytics" class="icon-focus"></ion-icon>
+        <h2>No meter data yet.</h2>
+        <p>Check back later once your meter has had time to collect some data!</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div *ngIf="showChart">
+    <div padding>
+      <ion-segment [(ngModel)]="currentlyHighlightedResolution" (ionChange)="selectResolution(currentlyHighlightedResolution)">
+        <ion-segment-button value="hour">
+          Hours
+        </ion-segment-button>
+        <ion-segment-button value="day">
+          Days
+        </ion-segment-button>
+        <ion-segment-button value="week">
+          Weeks
+        </ion-segment-button>
+        <ion-segment-button value="month">
+          Months
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+    <div class="chart-cont" padding-vertical padding-right>
+      <!-- NOTE: THE GRAPH DIV NEEDS TO BE CALLED GRAPH OR IT WILL BREAK -->
+      <div id="graph"></div>
+    </div>
+    <div>
+      <!--<ion-list>-->
+        <!--<ion-list-header>-->
+          <!--Flow Information-->
+        <!--</ion-list-header>-->
+        <!--<ion-item>-->
+          <!--<ion-note>Average over period</ion-note>-->
+          <!--<span item-right>{{flowMetaData.mean | commaSeparatedNumber}} gal, ${{(flowMetaData.mean * meter.costPerGallonUSD).toFixed(0) | commaSeparatedNumber}}</span>-->
+        <!--</ion-item>-->
+        <!--<ion-item>-->
+          <!--<ion-note>High over period</ion-note>-->
+          <!--<span item-right>{{flowMetaData.max | commaSeparatedNumber}} gal, ${{(flowMetaData.max * meter.costPerGallonUSD).toFixed(0) | commaSeparatedNumber}}</span>-->
+        <!--</ion-item>-->
+        <!--<ion-item>-->
+          <!--<ion-note>Low over period</ion-note>-->
+          <!--<span item-right>{{flowMetaData.min | commaSeparatedNumber}} gal, ${{(flowMetaData.min * meter.costPerGallonUSD).toFixed(0) | commaSeparatedNumber}}</span>-->
+        <!--</ion-item>-->
+        <!--<ion-item>-->
+          <!--<ion-note>Total over period</ion-note>-->
+          <!--<span item-right>{{flowMetaData.sum | commaSeparatedNumber}} gal, ${{(flowMetaData.sum * meter.costPerGallonUSD).toFixed(0) | commaSeparatedNumber}}</span>-->
+        <!--</ion-item>-->
+      <!--</ion-list>-->
+    </div>
+  </div>
+</ion-content>

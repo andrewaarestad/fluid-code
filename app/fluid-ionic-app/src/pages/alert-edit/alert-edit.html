@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title *ngIf="!isNewAlert">Edit Alert</ion-title>
+    <ion-title *ngIf="isNewAlert">Add Alert</ion-title>
+    <ion-buttons end>
+      <button (click)="submitAlertUpdates()" clear class="nav-clear-btn" [disabled]="!edit.valid">
+         Save
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content>
+  <form [formGroup]="edit">
+    <ion-list>
+      <ion-item>
+        <ion-input type="text" formControlName="name" clearInput></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label >Enabled</ion-label>
+        <ion-toggle formControlName="enabled"></ion-toggle>
+      </ion-item>
+
+
+      <ion-list radio-group [(ngModel)]="alertType" [ngModelOptions]="{standalone:true}" >
+        <ion-item>
+          <ion-label>Flow Rate Alert</ion-label>
+          <ion-radio (ionSelect)="alertTypeRadioSelectionChanged()" value="flowRate"></ion-radio>
+        </ion-item>
+        <ion-item>
+          <ion-label>Temperature Alert</ion-label>
+          <ion-radio (ionSelect)="alertTypeRadioSelectionChanged()" value="temperature"></ion-radio>
+        </ion-item>
+      </ion-list>
+
+
+      <ion-item *ngIf="alertIsFlowRate">
+        <ion-label >Flow Rate (gpm)</ion-label>
+        <ion-input type="number" step="any" formControlName="minimumRate"></ion-input>
+      </ion-item>
+      <ion-item *ngIf="alertIsTemperature">
+        <ion-label >Threshold Temperature (F)</ion-label>
+        <ion-input type="number" step="any" formControlName="thresholdTemperature"></ion-input>
+      </ion-item>
+      <ion-item *ngIf="alertIsTemperature">
+        <ion-label >Alert If Above</ion-label>
+        <ion-toggle formControlName="notifyIfAbove"></ion-toggle>
+      </ion-item>
+      <ion-item>
+        <ion-label >Trigger After (min)</ion-label>
+        <ion-input type="number" step="any" formControlName="minimumDuration"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label >Notification Every (min)</ion-label>
+        <ion-input type="number" step="any" formControlName="notifyRate"></ion-input>
+      </ion-item>
+      <br/>
+      <ion-item>
+        <ion-label stacked>Email notification recipients:</ion-label>
+      </ion-item>
+      <ion-item *ngFor="let receiver of notificationRecipients">
+        <h3>{{receiver}}</h3>
+        <button ion-button clear danger item-right (click)="removeNotificationRecipient(receiver)">Remove</button>
+      </ion-item>
+      <ion-item>
+
+        <button ion-button center (click)="addNotificationRecipient()">Add</button>
+      </ion-item>
+    </ion-list>
+    <!-- <div padding>
+      <button block type="submit" [disabled]="!edit.valid">Update</button>
+    </div> -->
+  </form>
+  <div *ngIf="!isNewAlert">
+    <button ion-button block color="danger" clear (click)="deleteAlertConfirmation()">Remove Alert</button>
+  </div>
+
+  <!-- <ion-footer>
+    <ion-footer>
+      <div padding>
+        <button block danger (click)="deleteAlertConfirmation()">Remove Alert</button>
+      </div>
+    </ion-footer>
+  </ion-footer> -->
+</ion-content>

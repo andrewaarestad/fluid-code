@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>{{meter.name}}</ion-title>
+    <ion-buttons end>
+      <button (click)="editMeter()" clear class="nav-clear-btn" *ngIf="isMyMeter">
+        <ion-icon class="menu-icon-btn" name="create"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content>
+  <ion-list>
+    <ion-list-header>
+      Details
+    </ion-list-header>
+    <ion-item>
+      <ion-note>Name</ion-note>
+      <span item-right>{{meter.name}}</span>
+    </ion-item>
+    <ion-item>
+      <ion-note>Owner</ion-note>
+      <span item-right *ngIf="meter.company">{{meter.company.name}}</span>
+    </ion-item>
+    <ion-item>
+      <ion-note *ngIf="user.units === 'Imperial'">Cost Per Gallon</ion-note>
+      <ion-note *ngIf="user.units === 'Metric'">Cost Per Liter</ion-note>
+      <span item-right>{{user.currency}}{{meter.costPerGallonUSD}}</span>
+    </ion-item>
+    <ion-list-header>
+      Status
+    </ion-list-header>
+    <ion-item>
+      <ion-note>Internet Connection</ion-note>
+      <span item-right *ngIf="meter.online">Online</span>
+      <span item-right *ngIf="!meter.online">Offline</span>
+    </ion-item>
+  </ion-list>
+</ion-content>

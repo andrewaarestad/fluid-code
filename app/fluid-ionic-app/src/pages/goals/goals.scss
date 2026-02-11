@@ -1,0 +1,14 @@
+.goals {
+  ion-card {
+    position: relative;
+
+    ion-card-header, ion-content {
+      // border-bottom: 2px solid color($colors, light);
+      @include bottom-border;
+    }
+
+    ion-card-content {
+      padding-top: 16px;
+    }
+  }
+}

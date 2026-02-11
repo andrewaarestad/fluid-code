@@ -1,0 +1,8 @@
+<ion-tabs [selectedIndex]="mySelectedIndex">
+  <ion-tab tabIcon="information" tabTitle="Details" [root]="page.details" [rootParams]="params"></ion-tab>
+  <ion-tab tabIcon="analytics" tabTitle="Realtime" [root]="page.realtime" [rootParams]="params"></ion-tab>
+  <ion-tab tabIcon="podium" tabTitle="Historic" [root]="page.historic" [rootParams]="params"></ion-tab>
+  <ion-tab tabIcon="notifications" tabTitle="Alerts" [root]="page.alerts" [rootParams]="params"></ion-tab>
+  <ion-tab tabIcon="trophy" tabTitle="Goals" [root]="page.goals" [rootParams]="params"></ion-tab>
+  <ion-tab tabIcon="contacts" tabTitle="Share" [root]="page.sharing" [rootParams]="params" *ngIf="isMyMeter"></ion-tab>
+</ion-tabs>

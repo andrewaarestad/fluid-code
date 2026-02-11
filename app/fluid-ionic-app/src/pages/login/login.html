@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Login</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="login" (submit)="submitLogin($event)">
+    <ion-item>
+      <ion-label floating>Email</ion-label>
+      <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label floating>Password</ion-label>
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+    <div padding>
+      <button ion-button block type="submit" [disabled]="!login.valid">Login</button>
+    </div>
+  </form>
+  <div padding>
+    New to FLUID?
+    <button ion-button block secondary (click)="goToRegistration($event)">Register</button>
+  </div>
+</ion-content>

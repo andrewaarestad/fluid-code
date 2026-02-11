@@ -1,0 +1,68 @@
+<!--
+  Generated template for the ProfilePage page.
+
+  See http://ionicframework.com/docs/v2/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Account</ion-title>
+    <ion-buttons end>
+      <button (click)="editProfile()" clear class="nav-clear-btn">
+        <ion-icon class="menu-icon-btn" name="create"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<ion-content class="profile">
+  <ion-list *ngIf="profile && profile">
+    <ion-list-header>
+      Details
+    </ion-list-header>
+    <ion-item>
+      <ion-note>First Name</ion-note>
+      <span item-right>{{profile.firstName}}</span>
+    </ion-item>
+    <ion-item>
+      <ion-note>Last Name</ion-note>
+      <span item-right>{{profile.lastName}}</span>
+    </ion-item>
+    <ion-item>
+      <ion-note>Email</ion-note>
+      <span item-right>{{profile.email}}</span>
+    </ion-item>
+
+    <ion-item>
+      <ion-note>Units</ion-note>
+      <span item-right>{{profile.units}}</span>
+    </ion-item>
+    <ion-item>
+      <ion-note>Timezone</ion-note>
+      <span item-right>{{profile.timezone}}</span>
+    </ion-item>
+    <ion-item>
+      <ion-note>Currency</ion-note>
+      <span item-right>{{profile.currency}}</span>
+    </ion-item>
+    <!-- <div class="account-details">
+      <ion-list-header>
+        Account Details
+      </ion-list-header>
+      <ion-item>
+        <ion-note>Api Key</ion-note>
+        <span item-right>{{profile.apiKey}}</span>
+      </ion-item>
+    </div> -->
+  </ion-list>
+  <div padding>
+    <button ion-button center (click)="logout($event)">Logout</button>
+  </div>
+  <div *ngIf="appVersionString" padding>
+    <p><i>FLUID Mobile App v{{appVersionString}}</i></p>
+  </div>
+</ion-content>

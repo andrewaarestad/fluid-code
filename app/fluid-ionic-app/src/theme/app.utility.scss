@@ -1,0 +1,103 @@
+@mixin bottom-border {
+  border-bottom: 1px solid #c8c7cc;
+}
+
+.full-height {
+  height: 100%;
+}
+
+.nav-clear-btn {
+  background: transparent;
+  color: #fff;
+}
+
+.clickable-item {
+  min-height: 65px;
+}
+
+ion-list-header {
+  background: color($colors, background);
+}
+
+.icon-focus {
+  font-size: 85px;
+}
+
+// .progress-bar heavily inspired by https://css-tricks.com/css3-progress-bars/
+.progress-bar {
+  height: 10px;  /* Can be anything */
+	position: relative;
+  background-color: color($colors, background);
+	-moz-border-radius: 25px;
+	-webkit-border-radius: 25px;
+	border-radius: 25px;
+	padding: 10px;
+
+  span {
+    display: block;
+    height: 100%;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    background-color: color($colors, primary);
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: 100%;
+  }
+}
+
+.overfilled {
+  .highlighted-data {
+    font-size: 30px;
+    font-weight: bold;
+    color: color($colors, danger);
+  }
+
+  .progress-bar {
+    span {
+      background-color: color($colors, danger);
+      border-top-right-radius: 25px;
+      border-bottom-right-radius: 25px;
+    }
+  }
+}
+
+.highlighted-data {
+  font-size: 30px;
+  font-weight: bold;
+  color: color($colors, primary);
+}
+
+.force-align-right {
+  position: absolute;
+  right: 16px;
+}
+
+.card-padding {
+  padding: 16px;
+}
+
+.toolbar-background {
+  background: color($colors, primary);
+}
+
+.toolbar-title {
+  color: color($colors, light);
+  text-align: center;
+}
+
+ion-header ion-icon.back-button-icon.icon {
+  color: map-get($colors, light);
+}
+
+ion-header button {
+  font-size: 11pt;
+}
+
+ion-title{
+  text-align: center;
+}
+
+ion-icon.menu-icon-btn {
+  font-size: 24pt;
+}

@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-navbar primary>
+    <button ion-button menuToggle>
+      <ion-icon name="menu" color="light"></ion-icon>
+    </button>
+    <ion-title>Edit Meter</ion-title>
+    <!--<ion-buttons end>-->
+      <!--<button (click)="submitMeterUpdates()" clear class="nav-clear-btn" [disabled]="!edit.valid">-->
+         <!--&lt;!&ndash; <ion-icon name="add"></ion-icon> &ndash;&gt;-->
+         <!--Save-->
+      <!--</button>-->
+    <!--</ion-buttons>-->
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content>
+  <form [formGroup]="edit" (submit)="submitMeterUpdates($event)">
+    <ion-item>
+      <ion-label floating>Name</ion-label>
+      <ion-input type="text" formControlName="name"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label floating>Water Unit Cost ({{user.currency}})</ion-label>
+      <ion-input type="number" step="any" formControlName="costPerGallonUSD"></ion-input>
+    </ion-item>
+    <div padding>
+      <button ion-button block type="submit" [disabled]="!edit.valid">Update</button>
+    </div>
+  </form>
+
+  <ion-footer>
+    <ion-footer>
+      <div>
+        <button ion-button block color="danger" clear (click)="deleteMeterConfirmation()">Remove Meter</button>
+      </div>
+    </ion-footer>
+  </ion-footer>
+</ion-content>
