@@ -1,0 +1,10 @@
+{
+    "eventName": "fluid_webhook_publish",
+    "url": "https://fluid-webhook-forwarding.herokuapp.com/webhooks/publish",
+    "requestType": "POST",
+    "json": {
+        "particleId": "{{PARTICLE_DEVICE_ID}}",
+        "data": "{{PARTICLE_EVENT_VALUE}}"
+    },
+    "mydevices": true
+}

@@ -1,0 +1,10 @@
+{
+    "eventName": "fluid_api_webhook",
+    "url": "https://fluid-api-prod.herokuapp.com/api/v1/my/data",
+    "requestType": "POST",
+    "json": {
+        "particleId": "{{PARTICLE_DEVICE_ID}}",
+        "webhookData": "{{PARTICLE_EVENT_VALUE}}"
+    },
+    "mydevices": true
+}

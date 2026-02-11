@@ -1,0 +1,29 @@
+#ifndef FLUID_BOARD_H
+#define FLUID_BOARD_H
+
+#define PLATFORM_ID 8
+
+#define PIN_CGEN_RESET D3
+#define PIN_CGEN_LOCKED D5
+#define PIN_PROG_B P1S0
+#define PIN_INIT_B P1S1
+#define PIN_DONE P1S2
+#define PIN_SOFTRESET A1
+
+#define PIN_FPGA_MISC_A P1S4   // MICRO_GPIO_9 / PC13
+#define PIN_FPGA_MISC_C P1S6   // TESTMODE / PA8
+
+#define PIN_FPGA_BOOT_MODE P1S5   // MICRO_GPIO_12 / PC1
+
+#define PIN_SOFT_SETUP A0 // MICRO_GPIO_14 / PC5
+
+
+#define FLASH_SPI SPI
+#define PIN_FLASH_SPI_SS A6
+
+//#define FPGA_SPI SPI
+#define PIN_BOOT_MODE_JUMPER WKP // A7    // WKP PIN
+
+#define FPGA_BOOT_SPI SPI1
+
+#endif

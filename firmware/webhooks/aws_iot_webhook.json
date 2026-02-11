@@ -1,0 +1,18 @@
+{
+    "eventName": "aws_iot_publish",
+    "url": "https://iot.us-east-1.amazonaws.com/things/{{PARTICLE_DEVICE_ID}}/shadow",
+    "requestType": "POST",
+    "json": {
+        "state": {
+            "desired": {
+                "name": "{{PARTICLE_EVENT_NAME}}",
+                "value": "{{PARTICLE_EVENT_VALUE}}"
+            },
+            "reported": {
+                "name": "{{PARTICLE_EVENT_NAME}}",
+                "value": "{{PARTICLE_EVENT_VALUE}}"
+            }
+        }
+    },
+    "mydevices": true
+}

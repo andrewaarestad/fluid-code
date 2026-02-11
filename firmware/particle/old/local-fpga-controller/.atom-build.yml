@@ -1,0 +1,41 @@
+---
+cmd: po P1 build
+
+targets:
+  Build:
+    args:
+      - P1
+      - build
+    cmd: po
+    keymap: ctrl-alt-1
+    name: Build
+  Flash:
+    args:
+      - P1
+      - flash
+    cmd: po
+    keymap: ctrl-alt-2
+    name: Flash
+  Clean:
+    args:
+      - P1
+      - clean
+    cmd: po
+    keymap: ctrl-alt-3
+    name: Clean
+  DFU:
+    args:
+      - P1
+      - dfu
+    cmd: po
+    keymap: ctrl-alt-4
+    name: DFU
+  OTA:
+    args:
+      - P1
+      - ota
+      - --multi
+    cmd: po
+    keymap: ctrl-alt-5
+    name: DFU
+        

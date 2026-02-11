@@ -1,0 +1,10 @@
+#*.bin
+app/target
+
+/Modular Build/
+
+.project
+.settings
+
+app/lib/fbsp
+
