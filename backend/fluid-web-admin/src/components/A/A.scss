@@ -1,0 +1,13 @@
+.c-link {
+    color: $linkColor;
+    text-decoration: none;
+
+    &:hover {
+        color: darken($linkColor, 8%);
+        text-decoration: underline;
+    }
+
+    &:active {
+        color: darken($linkColor, 16%);
+    }
+}

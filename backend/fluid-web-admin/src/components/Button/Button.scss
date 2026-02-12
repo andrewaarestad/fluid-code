@@ -1,0 +1,59 @@
+.c-button {
+    height: $formHeight;
+    line-height: $formHeight;
+    padding: 0 1.5rem;
+
+    background: linear-gradient(to right, $siteBlue 0%, $siteWhite 180%);
+    border: 0;
+    border-radius: .25rem;
+
+    color: $white;
+    font-family: $baseFont;
+    font-size: (13rem/16);
+    text-transform: uppercase;
+
+
+    &:hover {
+        //font-weight: 600;
+    }
+
+    &:active {
+        background: linear-gradient(to right, $siteBlue 0%, $siteWhite 180%);
+        opacity: .8;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &:disabled {
+        opacity: .5;
+        pointer-events: none;
+    }
+}
+
+.a-button--no-styles {
+    height: auto;
+    padding: 0;
+    line-height: $contentLineHeight;
+
+    background: transparent;
+    border: 0;
+
+    &:hover,
+    &:active {
+        background: transparent;
+        border: 0;
+    }
+}
+
+.a-button--cancel-styles {
+    background: $siteGrey2;
+    border: 0;
+
+    &:hover,
+    &:active {
+        background: $siteGrey2;
+        border: 0;
+    }
+}

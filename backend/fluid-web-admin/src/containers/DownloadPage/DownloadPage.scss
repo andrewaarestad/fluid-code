@@ -1,0 +1,19 @@
+.download-page {
+    .wrapper {
+        display: flex;
+        height: 100%;
+    }
+
+    .c-page-content {
+        max-width: 40rem;
+        margin: auto;
+
+        font-size: 1.5rem;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    .c-logo {
+        margin-bottom: 1rem;
+    }
+}

@@ -1,0 +1,27 @@
+.c-modal-buttons {
+    margin-top: 1.75rem;
+
+    &.one-button {
+        .c-button {
+            width: 100%;
+        }
+    }
+
+    &.two-buttons {
+        display: flex;
+        justify-content: space-between;
+
+        .c-button {
+            width: calc(50% - .625rem); // (1.25 / 2)
+        }
+    }
+
+    &.three-buttons {
+        display: flex;
+        justify-content: space-between;
+
+        .c-button {
+            width: calc(33.3333333% - .83333333rem); // ((1.25 * 2) / 3)
+        }
+    }
+}

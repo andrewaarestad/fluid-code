@@ -1,0 +1,60 @@
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+    word-wrap: break-word;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: $contentLineHeight;
+
+    background: $siteWhite;
+
+    color: $baseFontColor;
+    font-family: $baseFont;
+    font-size: 100%;
+    font-weight: $baseFontWeight;
+    overflow: hidden;
+}
+
+#root {
+    height: auto;
+    min-height: 100%;
+}
+
+html {
+    background: $white;
+}
+
+input,
+textarea {
+    :-ms-input-placeholder {
+        color: $siteGreySuperLight;
+        font-size: (13rem/16);
+        font-family: $baseFont;
+    }
+}
+
+// These have to be separate
+::-webkit-input-placeholder {
+    color: $siteGreySuperLight;
+    font-size: (13rem/16);
+    font-family: $baseFont;
+}
+
+:-moz-placeholder {
+    color: $siteGreySuperLight;
+    font-size: (13rem/16);
+    font-family: $baseFont;
+}
+
+::-moz-placeholder {
+    color: $siteGreySuperLight;
+    font-size: (13rem/16);
+    font-family: $baseFont;
+}

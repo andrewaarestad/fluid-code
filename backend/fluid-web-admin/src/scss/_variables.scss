@@ -1,0 +1,39 @@
+// COLORS
+$siteBlue: #25C2E3;
+$siteGreen: #46DF95;
+$siteRed: #F95056;
+$siteGreyDark: #232129;
+$siteGrey: #2C2933;
+$siteGrey2: #3A393F;
+$siteGreyMid: #535257;
+$siteGreySuperLight: #F5F4F9;
+$siteWhite: #FAFAFA;
+
+$linkColor: $siteBlue;
+
+$white: #fff;
+$black: #000;
+
+// SIZES
+$padding: 1rem;
+
+$contentLineHeight: 1.25rem;
+
+// FONTS
+$baseFont: 'Roboto', 'Arial', 'Helvetica', sans-serif;
+$baseFontColor: $siteGreyDark;
+$baseFontSize: 1rem;
+$baseFontWeight: regular;
+
+// FORMS
+$formHeight: 2.5rem;
+$formBorderColor: $siteGreySuperLight;
+$formActiveBorderColor: $white;
+
+// BREAKPOINTS
+$largeMobileBreakpoint: 29.5em; 	// <472px
+$smallTabletBreakpoint: 36.5em; 	// <592px
+$tabletBreakpoint: 47.5em;			// <768px
+$desktopBreakpoint: 63em;			// <1024px
+$widescreenBreakpoint: 80em;		// <1280px
+$superWideBreakpoint: 112.5em;		// <1808px

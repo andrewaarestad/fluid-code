@@ -1,0 +1,19 @@
+.c-form-column {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+@include bp($smallTabletBreakpoint) {
+    .c-form-column {
+        width: calc(50% - .75rem);
+        margin-bottom: 0;
+
+        .column-count--3 & {
+            width: calc(33.33333% - 1rem);
+        }
+
+        .column-count--4 & {
+            width: calc(25% - 1.125rem);
+        }
+    }
+}

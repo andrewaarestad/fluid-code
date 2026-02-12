@@ -1,0 +1,12 @@
+
+export const EMPTY_METER = 'Meters/EMPTY_METER';
+export const SET_METER = 'Meters/SET_METER';
+export const FETCH_METER = 'Meters/FETCH_METER';
+export const FETCH_METER_SUCCESS = 'Meters/FETCH_METER_SUCCESS';
+export const FETCH_METER_FAILURE = 'Meters/FETCH_METER_FAILURE';
+export const FETCH_METER_USAGE = 'MeterUsage/FETCH_METER_USAGE';
+export const FETCH_METER_USAGE_SUCCESS = 'MeterUsage/FETCH_METER_USAGE_SUCCESS';
+export const FETCH_METER_USAGE_FAILURE = 'MeterUsage/FETCH_METER_USAGE_FAILURE';
+export const FETCH_RAW_USAGE = 'MeterUsage/FETCH_RAW_USAGE';
+export const FETCH_RAW_USAGE_SUCCESS = 'MeterUsage/FETCH_RAW_USAGE_SUCCESS';
+export const FETCH_RAW_USAGE_FAILURE = 'MeterUsage/FETCH_RAW_USAGE_FAILURE';

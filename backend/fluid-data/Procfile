@@ -1,0 +1,2 @@
+web: node ./dist/api.bundle.js
+worker: node ./dist/worker.bundle.js

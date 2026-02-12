@@ -1,0 +1,34 @@
+.auth-page {
+    background: $siteGrey;
+
+    #root {
+        height: 100%;
+    }
+
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        min-height: 100%;
+    }
+}
+
+.auth--wrapper {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+
+    background: $siteWhite;
+    border: (1rem/16) solid $siteGreySuperLight;
+
+    .c-logo {
+        margin-bottom: 2rem;
+
+        text-align: center;
+
+        img {
+            width: 70%;
+        }
+    }
+}

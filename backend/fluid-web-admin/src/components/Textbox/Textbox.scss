@@ -1,0 +1,38 @@
+.a-textbox--disabled {
+    opacity: .3;
+}
+
+.c-textbox {
+    width: 100%;
+    height: $formHeight;
+    line-height: ($formHeight - .25rem);
+    padding: 0;
+
+    background: transparent;
+    border: 0;
+    border-bottom: .125rem solid $formBorderColor;
+
+    color: $siteGreyDark;
+    font-family: $baseFont;
+    font-size: $baseFontSize;
+    text-align: left;
+
+    &:active,
+    &:focus {
+        outline: none;
+
+        &:not(:disabled) {
+            border-color: $formActiveBorderColor;
+        }
+    }
+}
+
+.has-error {
+    .c-label {
+        color: $siteRed;
+    }
+
+    .c-textbox {
+        border-color: $siteRed;
+    }
+}

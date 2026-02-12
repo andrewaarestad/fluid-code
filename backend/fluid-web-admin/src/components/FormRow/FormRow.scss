@@ -1,0 +1,27 @@
+.c-form-row {
+    position: relative;
+
+    margin-bottom: 2rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    &.button-wrapper {
+        .c-button {
+            width: 100%;
+        }
+    }
+}
+
+
+
+@include bp($smallTabletBreakpoint) {
+    .c-form-row {
+        &.has-columns {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+    }
+}

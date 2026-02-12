@@ -1,0 +1,39 @@
+.c-validation-message {
+    position: absolute;
+    left: 0;
+    top: 100%;
+
+    color: $siteRed;
+    font-size: .625rem;
+
+    .icon {
+        transform: translate(0, 1px);
+
+        width: .625rem;
+        height: .625rem;
+        margin-right: .625rem;
+
+        path {
+            fill: $siteRed;
+        }
+    }
+
+    &.is-empty {
+        .icon {
+            display: none;
+        }
+    }
+
+    .error-message & {
+        position: relative;
+        left: auto;
+        top: auto;
+
+        font-size: .75rem;
+
+        .icon {
+            width: .75rem;
+            height: .75rem;
+        }
+    }
+}

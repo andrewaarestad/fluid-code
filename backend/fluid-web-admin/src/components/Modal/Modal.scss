@@ -1,0 +1,54 @@
+.ReactModal__Overlay {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+
+    display: flex;
+    padding: 2rem 0;
+
+    background: rgba(0,0,0,.7);
+}
+
+.ReactModal__Content {
+    width: calc(100% - 4rem);
+    max-width: (400rem/16);
+    max-height: 100%;
+    margin: auto;
+    padding: 2rem;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: $siteGrey2;
+    box-shadow: 0 0 .5rem rgba($black, .3);
+    outline: none;
+    border: .125rem solid $siteGreyMid;
+
+    color: $siteGreyDark;
+    font-size: 1.25rem;
+    text-align: center;
+
+    h2 {
+        margin: 0;
+        margin-bottom: 1.75rem;
+        margin-left: -2.5rem;
+        width: calc(100% + 5rem);
+        padding: 1.75rem;
+        padding-top: 0;
+        border-bottom: (1rem/16) solid $siteGreySuperLight;
+        color: $baseFontColor;
+        font-size: 1.375rem;
+        font-weight: bold;
+    }
+
+    &.wide {
+        max-width: (500rem/16);
+    }
+
+    &.full-width {
+        max-width: 100%;
+    }
+}

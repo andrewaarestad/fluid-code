@@ -1,0 +1,74 @@
+.meters-page {
+    .c-page-content {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    thead {
+        th {
+            border-bottom: .125rem solid $siteGreyDark;
+        }
+    }
+
+    th {
+        color: $siteGreyDark;
+        font-weight: 400;
+        text-align: left;
+        text-transform: uppercase;
+        white-space: nowrap;
+
+        &:after {
+            content: '';
+            transition: all .2s;
+            transform-origin: 50% 50%;
+            transform: translate(0, .125rem) rotate(90deg);
+            display: inline-block;
+            height: (15rem/16);
+            width: (9rem/16);
+            margin-left: .75rem;
+            background: url(/img/icon--carot--right.png);
+            background-size: 100% 100%;
+            opacity: .5;
+        }
+
+        &.sort-by--asc {
+            color: $siteGreyDark;
+
+            &:after {
+                opacity: 1;
+            }
+        }
+
+        &.sort-by--desc {
+            color: $siteGreyDark;
+
+            &:after {
+                transform: translate(0, .125rem) rotate(270deg);
+                opacity: 1;
+            }
+        }
+    }
+
+    tr {
+        background: $siteWhite;
+    }
+
+    th,
+    td {
+        padding: .5rem;
+        white-space: nowrap;
+
+        &:first-child {
+            padding-left: 2rem;
+        }
+
+        &:last-child {
+            padding-right: 2rem;
+        }
+    }
+}
+
+.meters-table--wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
