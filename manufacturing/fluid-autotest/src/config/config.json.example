@@ -1,0 +1,11 @@
+{
+    "test_config": [
+        {
+          "Test_Length": "10",
+          "computer": "Sasha_Laptop",
+          "Reference_Port": "COM4",
+          "Baud_rate_Ref": "9600",
+          "Test_Port": "COM6"
+        }
+    ]
+}

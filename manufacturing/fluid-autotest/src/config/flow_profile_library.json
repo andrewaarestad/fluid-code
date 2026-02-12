@@ -1,0 +1,70 @@
+{
+  "startup": {
+    "description": "Script to run at the start of a test to get system stabilized",
+    "timeseries": [
+      {
+        "t": 0,
+        "flowRate": 10
+      },
+      {
+        "t": 30,
+        "flowRate": 2
+      },
+      {
+        "t": 40,
+        "flowRate": 0
+      }
+    ]
+  },
+  "ramp600": {
+    "description": "",
+    "timeseries": [
+      {
+        "t": 0,
+        "function": {
+          "type": "linear",
+          "startValue": 0,
+          "endValue": 10,
+          "totalDuration": 600,
+          "stepDuration": 10
+        }
+      }
+    ]
+  },
+  "ramp3600": {
+    "description": "",
+    "timeseries": [
+      {
+        "t": 0,
+        "function": {
+          "type": "linear",
+          "startValue": 0,
+          "endValue": 10,
+          "totalDuration": 3600,
+          "stepDuration": 10
+        }
+      }
+    ]
+  },
+  "toilet": {
+    "description": "",
+    "timeseries": [
+      {
+        "t": 0,
+        "flowRate": 3.5
+      },
+      {
+        "t": 4,
+        "flowRate": 3
+      },
+      {
+        "t": 30,
+        "flowRate": 0
+      },
+      {
+        "t": 60,
+        "flowRate": 0
+      }
+    ]
+  }
+}

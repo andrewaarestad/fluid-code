@@ -1,0 +1,30 @@
+{
+  "host": {
+    "name": "Andrew",
+    "blancettPort": "COM8",
+    "blancettBaudRate": 9600,
+    "fluidMeterP1Port1": "COM7",
+    "fluidMeterP1BaudRate1": 115200,
+    "fluidMeterFPGAPortEnabled": false,
+    "fluidMeterFPGAPort1": "COM8",
+    "fluidMeterFPGABaudRate1": 57600,
+    "thermocouplePort": "COM9",
+    "plcIPAddress": "10.1.10.68"
+  },
+  "test": {
+    "tests": [
+      {
+        "name": "startup",
+        "iterations": "1"
+      },
+      {
+        "name": "toilet",
+        "iterations": "100"
+      },
+      {
+        "name": "ramp600",
+        "iterations": "1"
+      }
+    ]
+  }
+}
