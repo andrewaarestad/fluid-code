@@ -1,0 +1,11 @@
+# Build artifacts
+build/
+*~
+*#
+.#*
+
+# Vivado project files
+.Xil/
+project/
+*.log
+*.jou

@@ -1,0 +1,17 @@
+build/
+fluid_bsp/
+fluid_hw_def/
+SDK.log
+logs/
+.metadata
+*.jou
+*.log
+.idea
+cmake*
+CMakeLists.txt
+fluid.mcs
+fluid.prm
+
+apps/fluid_bringup/lib/fbsp
+apps/fluid_bootloader/lib/fbsp
+

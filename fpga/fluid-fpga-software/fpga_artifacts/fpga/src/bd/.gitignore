@@ -1,0 +1,6 @@
+*.bmm
+*.bxml
+*.xdc
+hdl/
+hw_handoff/
+ip/
