@@ -1,0 +1,188 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.cproject
+.settings/
+
+# Node.js / npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# TypeScript / Webpack
+dist/
+*.js.map
+
+# Ionic / Cordova
+platforms/
+plugins/
+www/
+
+# iOS
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcuserdata
+*.mobileprovision
+
+# Android
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+.python-version
+
+# C/C++ build artifacts
+*.o
+*.obj
+*.out
+*.elf
+*.bin
+*.hex
+*.lst
+*.d
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+
+# Visual Studio project files
+*.vcxproj
+*.vcxproj.filters
+*.sln
+*.dsp
+*.dsw
+
+# FPGA / Xilinx Vivado
+*.jou
+*.str
+*.bit
+*.ltx
+*.mcs
+*.srec
+.Xil/
+
+# Altium Designer
+History/
+__Previews/
+*.SchDoc
+*.SchLib
+*.PcbDoc
+*.PcbLib
+*.PrjPcb
+*.PrjPcbStructure
+*.OutJob
+*.OutputStatus
+*.STEP
+*.stp
+*.DRR
+*.EXTREP
+*.REP
+*.RUL
+*.LDP
+*.APR_LIB
+*.apr
+*.rpt
+
+# Gerber files
+*.GTL
+*.GBL
+*.GTS
+*.GBS
+*.GTO
+*.GBO
+*.GTP
+*.GBP
+*.G1
+*.G2
+*.G3
+*.G4
+*.G5
+*.G6
+*.GM5
+*.GM6
+*.GM10
+*.GM13
+
+# Secrets and credentials
+.env
+*.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.cer
+*.der
+password.txt
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.jar
+
+# Documents and data
+*.csv
+*.pdf
+*.PDF
+*.xls
+*.xlsx
+
+# Fonts
+*.ttf
+*.woff
+*.woff2
+*.eot
+
+# Images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.ico
+*.svg
+
+# App store build artifacts
+app/appstore/
+
+# Misc
+*.log
+*.tmp
+*.bak
+*.orig
+*.map
+build/
