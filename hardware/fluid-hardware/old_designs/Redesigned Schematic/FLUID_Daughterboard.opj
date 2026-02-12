@@ -1,0 +1,109 @@
+(ExpressProject "FLUID_Daughterboard"
+  (ProjectVersion "19981106")
+  (ProjectType "PCB")
+  (Folder "Design Resources"
+    (Folder "Library"
+      (File "c:\users\george\dropbox\orcad library\tag-connect.olb"
+        (Type "Schematic Library"))
+      (File "c:\users\george\dropbox\orcad library\parts.olb"
+        (Type "Schematic Library")))
+    (NoModify)
+    (File ".\fluid_daughterboard.dsn"
+      (Type "Schematic Design"))
+    (DOCKED "FALSE")
+    (DOCKING_POSITION "59420")
+    (BuildFileAddedOrDeleted "x")
+    (CompileFileAddedOrDeleted "x")
+    (Board_sim_option "VHDL_flow"))
+  (Folder "Outputs")
+  (Folder "Referenced Projects")
+  (MPSSessionName "George")
+  (GlobalState
+    (FileView
+      (Path "Design Resources")
+      (Path "Design Resources" ".\fluid_daughterboard.dsn")
+      (Path "Design Resources" ".\fluid_daughterboard.dsn" "SCHEMATIC1")
+      (Path "Design Resources" "Library")
+      (Select "Design Resources" ".\fluid_daughterboard.dsn" "SCHEMATIC1"
+         "PAGE1"))
+    (HierarchyView)
+    (Doc
+      (Type "COrCapturePMDoc")
+      (Frame
+        (Placement "44 0 1 -1 -1 -8 -31 52 1330 52 481"))
+      (Tab 0))
+    (Doc
+      (Type "COrSchematicDoc")
+      (Frame
+        (Placement "44 2 3 -1 -1 -8 -31 26 1635 26 589")
+        (Scroll "-396 -8")
+        (Zoom "108")
+        (Occurrence "/"))
+      (Path
+         "C:\USERS\GEORGE\ONEDRIVE\WORK\FLUIDWATERMETER\NEW DESIGN\FLUID_DAUGHTERBOARD.DSN")
+      (Schematic "SCHEMATIC1")
+      (Page "PAGE1")))
+  (PartMRUSelector
+    (SP3485
+      (FullPartName "SP3485.Normal")
+      (LibraryName "C:\USERS\GEORGE\DROPBOX\ORCAD LIBRARY\PARTS.OLB")
+      (DeviceIndex "0"))
+    (LM317/DPAK
+      (FullPartName "LM317/DPAK.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\REGULATOR.OLB")
+      (DeviceIndex "0"))
+    (DIODE
+      (FullPartName "DIODE.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\DISCRETE.OLB")
+      (DeviceIndex "0"))
+    (FUSE
+      (FullPartName "FUSE.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\DISCRETE.OLB")
+      (DeviceIndex "0"))
+    ("HEADER 2"
+      (FullPartName "HEADER 2.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\CONNECTOR.OLB")
+      (DeviceIndex "0"))
+    (SW_PB_SPST
+      (FullPartName "SW_PB_SPST.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\DISCRETE.OLB")
+      (DeviceIndex "0"))
+    (RESISTOR
+      (FullPartName "RESISTOR.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\DISCRETE.OLB")
+      (DeviceIndex "0"))
+    (Particle-P1
+      (FullPartName "Particle-P1A.Normal")
+      (LibraryName "C:\USERS\GEORGE\DROPBOX\ORCAD LIBRARY\PARTS.OLB")
+      (DeviceIndex "0"))
+    ("CAP NP"
+      (FullPartName "CAP NP.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\DISCRETE.OLB")
+      (DeviceIndex "0"))
+    ("HEADER 4"
+      (FullPartName "HEADER 4.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\CONNECTOR.OLB")
+      (DeviceIndex "0"))
+    ("T POINT R"
+      (FullPartName "T POINT R.Normal")
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\DISCRETE.OLB")
+      (DeviceIndex "0"))
+    (VCC_ARROW
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (GND
+      (LibraryName "C:\CADENCE\SPB_17.2\TOOLS\CAPTURE\LIBRARY\CAPSYM.OLB")
+      (DeviceIndex "0"))
+    (0480372200
+      (FullPartName "0480372200.Normal")
+      (LibraryName "C:\USERS\GEORGE\DROPBOX\ORCAD LIBRARY\PARTS.OLB")
+      (DeviceIndex "0"))
+    (TC2030-SWD-NL
+      (FullPartName "TC2030-SWD-NL.Normal")
+      (LibraryName "C:\USERS\GEORGE\DROPBOX\ORCAD LIBRARY\TAG-CONNECT.OLB")
+      (DeviceIndex "0"))
+    (TC2030-MCP-NL
+      (FullPartName "TC2030-MCP-NL.Normal")
+      (LibraryName "C:\USERS\GEORGE\DROPBOX\ORCAD LIBRARY\TAG-CONNECT.OLB")
+      (DeviceIndex "0")))
+  (LastUsedLibraryBrowseDirectory "C:\Cadence\SPB_17.2\tools\capture\library"))

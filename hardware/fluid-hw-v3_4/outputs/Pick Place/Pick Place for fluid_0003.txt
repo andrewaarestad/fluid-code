@@ -1,0 +1,285 @@
+Designator Footprint               Mid X         Mid Y         Ref X         Ref Y         Pad X         Pad Y TB      Rotation Comment        
+
+TP9        TP_Pad                2525mil       1735mil       2525mil       1735mil       2525mil       1735mil  T         90.00 Test Point     
+TP8        TP_Pad                2525mil   1816.614mil       2525mil       1810mil       2525mil   1816.614mil  T         90.00 Test Point     
+TP7        TP_Pad                2715mil        580mil       2715mil        580mil       2715mil        580mil  T         90.00 Test Point     
+TP6        TP_Pad                3795mil        290mil       3795mil        290mil       3795mil        290mil  T         90.00 Test Point     
+TP5        TP_Pad                2585mil        580mil       2585mil        580mil       2585mil        580mil  T         90.00 Test Point     
+TP3        TP_Pad                2460mil        830mil       2460mil        830mil       2460mil        830mil  T         90.00 Test Point     
+R84        R0603             4322.817mil   1425.002mil   4322.818mil       1425mil    4358.25mil   1425.002mil  T        360.00 R0603          
+R81        R0603             4322.817mil   1348.605mil   4322.818mil   1348.604mil    4358.25mil   1348.605mil  T        360.00 R0603          
+R92        R0402             4069.998mil   2420.001mil       4070mil       2420mil   4089.683mil   2420.001mil  T        180.00 R0402          
+R91        R0402             4069.998mil   2265.001mil       4070mil       2265mil   4089.683mil   2265.001mil  T        180.00 R0402          
+R90        R0402             4069.998mil   2120.001mil       4070mil       2120mil   4089.683mil   2120.001mil  T        180.00 R0402          
+R89        R0402             4069.998mil    2019.21mil       4070mil   2019.209mil   4089.683mil    2019.21mil  T        180.00 R0402          
+R88        R0402             4069.998mil   2365.001mil       4070mil       2365mil   4089.683mil   2365.001mil  T        180.00 R0402          
+R87        R0402             4069.998mil   2312.521mil       4070mil    2312.52mil   4089.683mil   2312.521mil  T        180.00 R0402          
+R86        R0402             4069.998mil   2173.334mil       4070mil   2173.333mil   4089.683mil   2173.334mil  T        180.00 R0402          
+R85        R0402             4069.998mil   2065.001mil       4070mil       2065mil   4089.683mil   2065.001mil  T        180.00 R0402          
+P5         HDR1X2            4327.028mil   1509.104mil   4277.028mil   1509.104mil   4277.028mil   1509.104mil  T        360.00 Header 2       
+P4         HDR2X2                4110mil       1445mil       4160mil       1395mil       4160mil       1395mil  T         90.00 Header 2X2     
+R42        R0402             2552.685mil       2915mil   2552.685mil       2915mil    2572.37mil       2915mil  T        180.00 R0402          
+R39        R0402             2425.685mil       2916mil   2425.685mil       2916mil    2445.37mil       2916mil  T        180.00 R0402          
+C145       C0402                 2079mil       2073mil       2079mil       2073mil   2059.315mil       2073mil  T        360.00 C0402          
+U10        NXP_8TSSOP            2097mil       1934mil       2097mil       1934mil   2058.614mil     1851.5mil  T         90.00 LM75ADP        
+S3         SWITCH_FSM2JSMAA       2460mil      218.5mil       2281mil        307mil       2639mil        130mil  T        180.00 SW-SPST        
+P3         HDR2X6                4255mil       2315mil       4205mil       2565mil       4205mil       2565mil  T        270.00                
+R2         R0402             2069.685mil       2913mil   2069.685mil       2913mil    2089.37mil       2913mil  T        180.00 R0402          
+R4         R0402             2317.685mil       2914mil   2317.685mil   2914.001mil    2337.37mil       2914mil  T        180.00 R0402          
+R8         R0402             2766.199mil   2148.514mil   2766.199mil   2148.515mil   2785.884mil   2148.514mil  T        180.00 R0402          
+R6         R0402             2726.829mil   2148.514mil   2726.828mil   2148.514mil   2707.144mil   2148.514mil  T        360.00 R0402          
+R27        R0402                  910mil       1404mil        910mil       1404mil    896.081mil   1390.081mil  B         45.00 R0402          
+R11        R0402                 2738mil        804mil       2738mil        804mil   2718.315mil        804mil  T        360.00 R0402          
+R10        R0402             2738.001mil        730mil       2738mil        730mil   2718.316mil        730mil  T        360.00 R0402          
+R47        R0402              1329.37mil    230.001mil    1329.37mil        230mil    1329.37mil    210.316mil  B         90.00 R0402          
+FID6       Fiducial_1mm            50mil       2950mil         50mil       2950mil         50mil       2950mil  B        180.00 Fiducial       
+FID5       Fiducial_1mm          3950mil       2950mil       3950mil       2950mil       3950mil       2950mil  B        180.00 Fiducial       
+FID4       Fiducial_1mm          3950mil         50mil       3950mil         50mil       3950mil         50mil  B        180.00 Fiducial       
+FID3       Fiducial_1mm            50mil       2950mil         70mil       2950mil         50mil       2950mil  T        180.00 Fiducial       
+FID2       Fiducial_1mm          3950mil       2950mil       3950mil       2950mil       3950mil       2950mil  T        180.00 Fiducial       
+FID1       Fiducial_1mm          3950mil         50mil       3950mil         50mil       3950mil         50mil  T        180.00 Fiducial       
+TP4        5019                  2814mil       2813mil       2814mil       2813mil       2814mil       2813mil  B        360.00 Test Point     
+D3         sod323                1230mil         92mil       1230mil         92mil   1184.724mil         92mil  T        180.00 3.3V           
+D1         SOD323                2919mil       2813mil       2919mil       2813mil   2873.724mil       2813mil  T        180.00 200mA max; Vf 280mV
+U6         ADP5052-CP_48_13   1356.324mil     441.24mil   1356.324mil     441.24mil   1491.466mil    332.972mil  T        180.00 ADP5050ACPZ-R7 
+U5         MICRON-VFDFPN-8_800       3255mil       1440mil       3255mil       1440mil     3394.5mil       1365mil  T        180.00 Serial-Flash   
+U4         XCVR_P1-MODULE    3195.079mil    597.717mil   3195.079mil    592.205mil   3565.158mil     533.15mil  T        180.00 ParticleP1     
+U3         BGA80P96C6X16_800X1400X110_MT41K128M16JT-125:K(Primary)    933.175mil   1366.911mil    904.523mil   1366.911mil    826.574mil   1110.794mil  T        135.00 MT41K128M16JT-125:K
+U2         MICRON-VFDFPN-8_800       2979mil       2623mil       2979mil       2623mil     2839.5mil       2698mil  T        360.00 Serial-Flash   
+S2         SWITCH_FSM2JSMAA     2298.5mil        651mil       2210mil        472mil       2387mil        830mil  T        270.00 SW-SPST        
+S1         SWITCH_FSM2JSMAA     2001.5mil        651mil       2090mil        830mil       1913mil        472mil  T         90.00 SW-SPST        
+R79        R0402             1355.315mil        102mil   1355.315mil        102mil       1375mil        102mil  T        180.00 R0402          
+R78        R0402             2821.315mil        511mil   2821.315mil        511mil       2841mil        511mil  B        180.00 R0402          
+R77        R0402             1434.685mil        102mil   1434.685mil        102mil       1415mil        102mil  T        360.00 R0402          
+R76        R0402                 1441mil        230mil       1441mil        230mil       1441mil    249.686mil  B        270.00 R0402          
+R75        R0402                 1239mil        231mil       1239mil        231mil       1239mil    250.686mil  B        270.00 R0402          
+R74        R0402              1479.37mil    664.371mil    1479.37mil     664.37mil    1479.37mil    644.686mil  B         90.00 R0402          
+R73        R0402             1475.226mil    229.685mil   1475.226mil    229.685mil   1475.226mil     249.37mil  B        270.00 R0402          
+R72        R0402             1769.371mil        415mil    1769.37mil        415mil   1749.686mil        415mil  T        360.00 R0402          
+R71        R0402                 1411mil    230.001mil       1411mil        230mil       1411mil    210.316mil  B         90.00 R0402          
+R70        R0402                 1269mil    231.001mil       1269mil        231mil       1269mil    211.316mil  B         90.00 R0402          
+R69        R0402              1444.37mil    664.371mil    1444.37mil     664.37mil    1444.37mil    684.056mil  B        270.00 R0402          
+R68        R0402              1509.37mil    230.001mil    1509.37mil        230mil    1509.37mil    210.316mil  B         90.00 R0402          
+R67        R0402              1769.37mil        450mil    1769.37mil        450mil   1789.056mil        450mil  T        180.00 R0402          
+R66        R0402             1677.999mil        450mil       1678mil        450mil   1697.684mil        450mil  T        180.00 R0402          
+R65        R0402             1677.999mil        416mil       1678mil        416mil   1697.684mil        416mil  T        180.00 R0402          
+R64        R0402              1399.37mil    744.685mil    1399.37mil    744.685mil    1399.37mil     764.37mil  T        270.00 R0402          
+R63        R0402                 1454mil        722mil       1454mil        722mil   1473.685mil        722mil  T        180.00 R0402          
+R62        R0805              1673.63mil        775mil    1673.63mil        775mil    1634.26mil        775mil  T        360.00 R0805          
+R61        R0402                 1411mil        171mil       1411mil        171mil   1391.314mil        171mil  T        360.00 R0402          
+R60        R0402              1414.37mil    664.685mil    1414.37mil    664.685mil    1414.37mil        645mil  T         90.00 R0402          
+R59        R0402              1489.37mil        170mil    1489.37mil        170mil   1509.056mil        170mil  T        180.00 R0402          
+R58        R0805              1629.37mil        115mil    1629.37mil        115mil       1590mil        115mil  T        360.00 R0805          
+R57        R0402              1429.37mil    229.685mil    1429.37mil    229.685mil    1429.37mil     249.37mil  T        270.00 R0402          
+R56        R0402              1304.37mil    749.685mil    1304.37mil    749.685mil    1304.37mil     769.37mil  T        270.00 R0402          
+R55        R0402             1249.055mil        730mil   1249.055mil        730mil    1229.37mil        730mil  T        360.00 R0402          
+R54        R0402              1284.37mil    665.315mil    1284.37mil    665.315mil    1284.37mil     645.63mil  T         90.00 R0402          
+R53        R0805               724.37mil        725mil     724.37mil        725mil     724.37mil     685.63mil  T         90.00 R0805          
+R52        R0402              1289.37mil        230mil    1289.37mil        230mil    1289.37mil    249.686mil  T        270.00 R0402          
+R51        R0402               789.37mil        520mil     789.37mil        520mil     789.37mil    539.686mil  T        270.00 R0402          
+R50        R0402               789.37mil    419.685mil     789.37mil    419.685mil     789.37mil     439.37mil  T        270.00 R0402          
+R49        R0805                  735mil        220mil        735mil        220mil        735mil     259.37mil  T        270.00 R0805          
+R48        R0402             1254.685mil        170mil   1254.685mil        170mil       1235mil        170mil  T        360.00 R0402          
+R46        R0402             1322.999mil        170mil       1323mil        170mil   1342.684mil        170mil  T        180.00 R0402          
+R45        R0402                 3460mil   1490.001mil       3460mil       1490mil       3460mil   1470.316mil  T         90.00 R0402          
+R44        R0402             3027.315mil       1415mil   3027.315mil       1415mil       3047mil       1415mil  T        180.00 R0402          
+R43        R0402             2739.999mil       1045mil       2740mil       1045mil   2759.684mil       1045mil  T        180.00 R0402          
+R41        R0402                 2740mil        965mil       2740mil        965mil   2720.314mil        965mil  T        360.00 R0402          
+R38        R0402                 2740mil       1005mil       2740mil       1005mil   2720.314mil       1005mil  T        360.00 R0402          
+R37        R0603             4286.428mil   1356.005mil   4286.428mil   1356.005mil   4321.862mil   1356.005mil  B        180.00 R0603          
+R36        R0603             3550.001mil        580mil       3550mil        580mil   3585.434mil        580mil  B        180.00 R0603          
+R35        R0603                 3550mil    640.001mil       3550mil        640mil   3585.433mil    640.001mil  B        180.00 R0603          
+R34        R0402             2384.999mil       1000mil       2385mil       1000mil   2404.684mil       1000mil  T        180.00 R0402          
+R33        R0402                 2385mil        965mil       2385mil        965mil   2365.314mil        965mil  T        360.00 R0402          
+R32        R0402                 1969mil        321mil       1969mil        321mil       1969mil    340.685mil  T        270.00 R0402          
+R31        R0402                 1930mil        321mil       1930mil        321mil       1930mil    340.685mil  T        270.00 R0402          
+R30        R0402                 2008mil        321mil       2008mil        321mil       2008mil    340.685mil  T        270.00 R0402          
+R29        R0402              1165.36mil   1499.578mil    1165.36mil   1499.578mil    1151.44mil   1513.498mil  B        315.00 R0402          
+R28        R0402                  854mil       1559mil        854mil       1559mil    867.919mil   1572.919mil  B        225.00 R0402          
+R26        R0402              934.136mil   1381.492mil    934.136mil   1381.491mil    920.217mil   1367.572mil  B         45.00 R0402          
+R25        R0402             1051.516mil   1245.727mil   1051.516mil   1245.727mil   1037.596mil   1259.646mil  B        315.00 R0402          
+R24        R0402             3208.685mil       2548mil   3208.685mil       2548mil       3189mil       2548mil  T        360.00 R0402          
+R23        R0402             3208.685mil       2648mil   3208.685mil       2648mil       3189mil       2648mil  T        360.00 R0402          
+R22        R0402             2754.315mil       2598mil   2754.315mil       2598mil       2774mil       2598mil  T        180.00 R0402          
+R20        R0402             4201.847mil    1815.77mil   4201.847mil    1815.77mil   4182.162mil    1815.77mil  T        360.00 R0402          
+R19        R0402             4201.847mil    1726.81mil   4201.847mil   1726.809mil   4182.162mil    1726.81mil  T        360.00 R0402          
+R17        R0402             4201.847mil    1771.29mil   4201.848mil    1771.29mil   4182.162mil    1771.29mil  T        360.00 R0402          
+R13        R0402             2538.315mil       2429mil   2538.315mil       2429mil    2518.63mil       2429mil  B        360.00 R0402          
+R12        R0402                 2737mil        770mil       2737mil        770mil   2717.315mil        770mil  T        360.00 R0402          
+R7         R0402             2192.685mil       2914mil   2192.685mil       2914mil    2212.37mil       2914mil  T        180.00 R0402          
+R5         R0402             2153.315mil       2914mil   2153.315mil       2914mil    2133.63mil       2914mil  T        360.00 R0402          
+R3         R0402             2278.315mil       2914mil   2278.314mil       2914mil    2258.63mil       2914mil  T        360.00 R0402          
+R1         R0402             2030.315mil       2913mil   2030.315mil       2913mil    2010.63mil       2913mil  T        360.00 R0402          
+P2         Amphenol_20021321_00X34XXLF        175mil       2120mil        175mil       2120mil    105.118mil       2520mil  B         90.00 Header 17X2    
+P1         Amphenol_20021321_00X34XXLF       3825mil       2120mil       3825mil       2120mil   3755.118mil       2520mil  B         90.00 Header 17X2    
+L4         IND_BOURNS_SRN4018    1719.37mil        630mil    1719.37mil        630mil    1719.37mil        570mil  T         90.00 Inductor Iron  
+L3         IND_BOURNS_SRN4018    1724.37mil        255mil    1724.37mil        255mil    1724.37mil        315mil  T        270.00 Inductor Iron  
+L2         IND_BOURNS_SRN4018     959.37mil        690mil     959.37mil        690mil    1019.37mil        690mil  T        180.00 Inductor Iron  
+L1         IND_BOURNS_SRN6045     939.37mil        210mil     939.37mil        210mil    1024.37mil        210mil  T        180.00 Inductor Iron  
+J4         TC2030-IDC        4208.868mil    742.339mil   4208.868mil    742.339mil   4233.868mil    792.339mil  B        270.00 TC2030-IDC     
+FB1        1206                   125mil     522.15mil        125mil     522.15mil        125mil        469mil  B         90.00 DC: 5mOhm, 6A max. AC: 48 Ohm @ 100MHz
+D2         0805_diode            4285mil       1425mil       4285mil       1425mil    4324.37mil       1425mil  B        180.00 Blue LED       
+C141       C0805                 3683mil       2659mil       3683mil       2659mil    3722.37mil       2659mil  T        180.00 C0805          
+C140       1210                   394mil       1653mil        394mil       1653mil        394mil   1716.976mil  B        270.00 C1210          
+C139       C0805                  338mil     506.63mil        338mil     506.63mil        338mil     467.26mil  B         90.00 C0805          
+C137       1210                   242mil    527.024mil        242mil    527.024mil        242mil    463.048mil  B         90.00 C1210          
+C136       C0402                 1607mil        456mil       1607mil        456mil   1587.314mil        456mil  T        360.00 C0402          
+C135       C0402                 1607mil        422mil       1607mil        422mil   1587.314mil        422mil  T        360.00 C0402          
+C134       C0805              1579.37mil     530.63mil    1579.37mil     530.63mil    1579.37mil     491.26mil  T         90.00 C0805          
+C133       C0402                 1662mil        503mil       1662mil        503mil   1642.315mil        503mil  T        360.00 C0402          
+C132       C0402              1524.37mil    645.001mil    1524.37mil        645mil    1524.37mil    625.316mil  T         90.00 C0402          
+C131       C0402              1449.37mil    664.685mil    1449.37mil    664.685mil    1449.37mil        645mil  T         90.00 C0402          
+C130       C0805              1579.37mil        660mil    1579.37mil        660mil    1579.37mil     699.37mil  T        270.00 C0805          
+C129       C0805              1579.37mil     330.63mil    1579.37mil     330.63mil    1579.37mil        370mil  T        270.00 C0805          
+C128       C0402                 1462mil    230.315mil       1462mil    230.315mil       1462mil        250mil  T        270.00 C0402          
+C127       C0402             1662.001mil        380mil       1662mil        380mil   1642.316mil        380mil  T        360.00 C0402          
+C126       C0402              1604.37mil    199.685mil    1604.37mil    199.685mil    1604.37mil        180mil  T         90.00 C0402          
+C125       C0402              1524.37mil    250.315mil    1524.37mil    250.315mil    1524.37mil        270mil  T        270.00 C0402          
+C124       C0402              1249.37mil    665.315mil    1249.37mil    665.315mil    1249.37mil     645.63mil  T         90.00 C0402          
+C123       C0402                 1168mil    506.001mil       1168mil        506mil       1168mil    486.316mil  T         90.00 C0402          
+C122       C0402              1569.37mil    199.685mil    1569.37mil    199.685mil    1569.37mil        180mil  T         90.00 C0402          
+C121       C0805              1129.37mil        650mil    1129.37mil        650mil    1129.37mil     610.63mil  T         90.00 C0805          
+C120       C0402              1184.37mil    629.685mil    1184.37mil    629.685mil    1184.37mil        610mil  T         90.00 C0402          
+C119       C0402              1254.37mil    229.685mil    1254.37mil    229.685mil    1254.37mil     249.37mil  T        270.00 C0402          
+C118       C0402              1389.37mil    230.315mil    1389.37mil    230.315mil    1389.37mil     210.63mil  T         90.00 C0402          
+C117       C0805               729.37mil        565mil     729.37mil        565mil     729.37mil     604.37mil  T        270.00 C0805          
+C116       C0805              1119.37mil        260mil    1119.37mil        260mil    1119.37mil     299.37mil  T        270.00 C0805          
+C115       C0402                 1345mil    230.001mil       1345mil        230mil       1345mil    210.316mil  T         90.00 C0402          
+C114       C0402              1174.37mil        280mil    1174.37mil        280mil    1174.37mil    299.686mil  T        270.00 C0402          
+C113       C0805               654.37mil        565mil     654.37mil        565mil     654.37mil     604.37mil  T        270.00 C0805          
+C112       C0402                 1167mil    395.315mil       1167mil    395.315mil       1167mil        415mil  T        270.00 C0402          
+C111       C0805               734.37mil     360.63mil     734.37mil     360.63mil     734.37mil     321.26mil  T         90.00 C0805          
+C110       C0402             2744.999mil        920mil       2745mil        920mil   2764.684mil        920mil  T        180.00 C0402          
+C109       C0402                 3135mil       1180mil       3135mil       1180mil   3115.314mil       1180mil  T        360.00 C0402          
+C108       C0402             3692.306mil    710.521mil   3692.307mil    710.522mil   3692.306mil    690.836mil  T         90.00 C0402          
+C107       C0402             3662.306mil    634.892mil   3662.307mil    634.892mil   3662.306mil    615.206mil  T         90.00 C0402          
+C106       C0402             2732.306mil    860.521mil   2732.307mil    860.522mil   2732.306mil    880.206mil  T        270.00 C0402          
+C105       C0402             3057.307mil   1220.206mil   3057.307mil   1220.207mil   3076.992mil   1220.206mil  T        180.00 C0402          
+C104       C0402             3657.306mil    710.521mil   3657.307mil    710.522mil   3657.306mil    690.836mil  T         90.00 C0402          
+C102       C0402             2767.306mil    860.521mil   2767.307mil    860.522mil   2767.306mil    880.206mil  T        270.00 C0402          
+C101       C0402             3057.307mil   1180.206mil   3057.307mil   1180.207mil   3076.992mil   1180.206mil  T        180.00 C0402          
+C100       C0402             3622.306mil    710.521mil   3622.307mil    710.522mil   3622.306mil    690.836mil  T         90.00 C0402          
+C99        C0402             3622.306mil    634.892mil   3622.307mil    634.892mil   3622.306mil    615.206mil  T         90.00 C0402          
+C98        C0402                 3008mil   1345.315mil       3008mil   1345.315mil       3008mil       1365mil  T        270.00 C0402          
+C97        C0402                 3044mil   1345.315mil       3044mil   1345.315mil       3044mil       1365mil  T        270.00 C0402          
+C96        C0402                 2385mil        930mil       2385mil        930mil   2365.314mil        930mil  T        360.00 C0402          
+C95        C0402              647.758mil    1191.28mil    647.758mil    1191.28mil    633.838mil    1177.36mil  B         45.00 C0402          
+C94        C0402               617.13mil   1228.534mil     617.13mil   1228.534mil     603.21mil   1214.614mil  B         45.00 C0402          
+C93        C0402              983.633mil   1177.845mil    983.634mil   1177.845mil    997.552mil   1163.926mil  B        135.00 C0402          
+C92        C0402             1192.976mil   1419.191mil   1192.976mil   1419.191mil   1206.895mil    1433.11mil  B        225.00 C0402          
+C91        C0402             1120.662mil   1345.985mil   1120.661mil   1345.985mil   1106.742mil   1332.066mil  B         45.00 C0402          
+C90        C0402             1060.919mil   1297.081mil   1060.919mil   1297.081mil   1074.839mil   1283.161mil  B        135.00 C0402          
+C89        C0402                  855mil       1074mil        855mil       1074mil    841.081mil   1060.081mil  B         45.00 C0402          
+C88        C0402                  787mil       1136mil        787mil       1136mil    773.081mil   1122.081mil  B         45.00 C0402          
+C87        C0402                  924mil       1120mil        924mil       1120mil    937.919mil   1106.081mil  B        135.00 C0402          
+C86        C0402                  656mil       1389mil        656mil       1389mil    642.081mil   1402.919mil  B        315.00 C0402          
+C85        C0402              878.001mil   1448.001mil        878mil       1448mil    864.081mil   1434.081mil  B         45.00 C0402          
+C84        C0402              706.081mil   1436.919mil    706.081mil   1436.919mil    692.161mil   1450.839mil  B        315.00 C0402          
+C83        C0402                  680mil       1414mil        680mil       1414mil    666.081mil   1427.919mil  B        315.00 C0402          
+C82        C0402                  776mil       1461mil        776mil       1461mil    762.081mil   1474.919mil  B        315.00 C0402          
+C81        C0402              949.692mil   1650.191mil    949.692mil   1650.192mil    963.611mil   1664.111mil  B        225.00 C0402          
+C80        C0402               876.86mil   1605.644mil     876.86mil   1605.644mil    862.941mil   1619.564mil  B        315.00 C0402          
+C79        C0402                  836mil       1327mil        836mil       1327mil    822.081mil   1313.081mil  B         45.00 C0402          
+C78        C0402                  698mil       1739mil        698mil       1739mil     684.08mil    1752.92mil  T        315.00 C0402          
+C77        C0402                  865mil       1213mil        865mil       1213mil    878.919mil   1226.919mil  B        225.00 C0402          
+C76        C0402                  599mil       1383mil        599mil       1383mil    585.081mil   1396.919mil  T        315.00 C0402          
+C75        C0402                  900mil   1049.999mil        900mil       1050mil     913.92mil    1036.08mil  T        135.00 C0402          
+C74        C0402                 1223mil   1371.999mil       1223mil       1372mil    1236.92mil    1358.08mil  T        135.00 C0402          
+C73        C0402              1026.06mil   1217.443mil    1026.06mil   1217.443mil   1039.979mil   1203.523mil  B        135.00 C0402          
+C72        C0402              977.977mil   1436.646mil    977.977mil   1436.646mil    991.896mil   1422.726mil  B        135.00 C0402          
+C71        C0402                 1006mil       1493mil       1006mil       1493mil    992.081mil   1479.081mil  B         45.00 C0402          
+C70        C0402                 2153mil       2338mil       2153mil       2338mil       2153mil   2357.686mil  B        270.00 C0402          
+C69        C0402                 1918mil   2651.001mil       1918mil       2651mil       1918mil   2631.316mil  B         90.00 C0402          
+C68        C0402             2227.754mil   2373.824mil   2227.754mil   2373.824mil   2208.069mil   2373.824mil  B        360.00 C0402          
+C67        C0402                 1873mil   2546.315mil       1873mil   2546.315mil       1873mil       2566mil  B        270.00 C0402          
+C66        C0805                 2437mil    2391.63mil       2437mil    2391.63mil       2437mil       2431mil  B        270.00 C0805          
+C65        C0805              1640.63mil       2661mil    1640.63mil       2661mil       1680mil       2661mil  B        180.00 C0805          
+C64        C0402                 2115mil       2134mil       2115mil       2134mil       2115mil   2153.685mil  B        270.00 C0402          
+C63        C0402             1832.999mil       2449mil       1833mil       2449mil   1852.684mil       2449mil  B        180.00 C0402          
+C62        C0402             1819.001mil   2294.001mil       1819mil       2294mil   1805.081mil   2280.081mil  B         45.00 C0402          
+C61        C0402                 1973mil       2131mil       1973mil       2131mil       1973mil   2150.685mil  B        270.00 C0402          
+C60        C0402                 2342mil   2197.685mil       2342mil   2197.685mil       2342mil       2178mil  B         90.00 C0402          
+C59        C0402             1775.315mil       2549mil   1775.315mil       2549mil       1795mil       2549mil  B        180.00 C0402          
+C58        C0402             2335.685mil       2428mil   2335.685mil       2428mil       2316mil       2428mil  B        360.00 C0402          
+C57        C0402             2081.001mil       2335mil       2081mil       2335mil   2061.316mil       2335mil  B        360.00 C0402          
+C56        C0402                 1901mil       2349mil       1901mil       2349mil       1901mil   2329.315mil  B         90.00 C0402          
+C55        C0402                 2201mil       2201mil       2201mil       2201mil       2201mil   2220.686mil  B        270.00 C0402          
+C53        C0402             2392.685mil       2564mil   2392.685mil       2564mil       2373mil       2564mil  B        360.00 C0402          
+C52        C0402             1992.999mil       2505mil       1993mil       2505mil   2012.684mil       2505mil  B        180.00 C0402          
+C51        C0402             1690.315mil       2392mil   1690.315mil       2392mil       1710mil       2392mil  B        180.00 C0402          
+C50        C0402             2346.685mil       2322mil   2346.685mil       2322mil       2327mil       2322mil  B        360.00 C0402          
+C47        C0402                 1904mil       2413mil       1904mil       2413mil   1917.919mil   2426.919mil  B        225.00 C0402          
+C46        C0402                 2070mil   2595.001mil       2070mil       2595mil       2070mil   2575.316mil  B         90.00 C0402          
+C45        C0402                 1939mil       2131mil       1939mil       2131mil       1939mil   2150.685mil  B        270.00 C0402          
+C44        C0402                 2391mil   2199.001mil       2391mil       2199mil       2391mil   2179.316mil  B         90.00 C0402          
+C43        C0402             1760.315mil       2675mil   1760.315mil       2675mil       1780mil       2675mil  B        180.00 C0402          
+C41        C0402                 2074mil       2490mil       2074mil       2490mil       2074mil   2509.686mil  B        270.00 C0402          
+C40        C0402                 1982mil       2471mil       1982mil       2471mil   1962.314mil       2471mil  B        360.00 C0402          
+C39        C0402                 2106mil       2256mil       2106mil       2256mil       2106mil   2236.315mil  B         90.00 C0402          
+C38        C0402             2168.292mil   2285.655mil   2168.293mil   2285.655mil   2187.977mil   2285.655mil  B        180.00 C0402          
+C37        C0402                 1922mil   2747.315mil       1922mil   2747.315mil       1922mil    2727.63mil  B         90.00 C0402          
+C35        C0402             2121.999mil       2505mil       2122mil       2505mil   2141.684mil       2505mil  B        180.00 C0402          
+C34        C0402                 1997mil   2611.315mil       1997mil   2611.315mil       1997mil    2591.63mil  B         90.00 C0402          
+C33        C0402             1690.315mil       2358mil   1690.315mil       2358mil       1710mil       2358mil  B        180.00 C0402          
+C32        C0402             2346.685mil       2273mil   2346.685mil       2273mil       2327mil       2273mil  B        360.00 C0402          
+C30        C0402             2349.685mil       2700mil   2349.685mil       2700mil       2330mil       2700mil  B        360.00 C0402          
+C29        C0402             1877.315mil       2593mil   1877.315mil       2593mil       1897mil       2593mil  B        180.00 C0402          
+C28        C0402                 2118mil   2649.315mil       2118mil   2649.315mil       2118mil    2629.63mil  B         90.00 C0402          
+C27        C0402             1691.999mil       2221mil       1692mil       2221mil   1711.684mil       2221mil  B        180.00 C0402          
+C26        C0402                 2367mil   2133.315mil       2367mil   2133.315mil       2367mil       2153mil  B        270.00 C0402          
+C25        C0402             1716.315mil       2810mil   1716.315mil       2810mil       1736mil       2810mil  B        180.00 C0402          
+C24        C0402                 2228mil       2524mil       2228mil       2524mil       2228mil   2543.686mil  B        270.00 C0402          
+C23        C0402                 1953mil   2652.001mil       1953mil       2652mil       1953mil   2632.316mil  B         90.00 C0402          
+C22        C0402                 2196mil   2608.001mil       2196mil       2608mil       2196mil   2588.316mil  B         90.00 C0402          
+C21        C0402                 2058mil       2195mil       2058mil       2195mil       2058mil   2214.685mil  B        270.00 C0402          
+C20        C0402                 2235mil       2208mil       2235mil       2208mil       2235mil   2227.686mil  B        270.00 C0402          
+C19        C0402             1775.315mil       2589mil   1775.315mil       2589mil       1795mil       2589mil  B        180.00 C0402          
+C18        C0402             2349.685mil       2748mil   2349.685mil       2748mil       2330mil       2748mil  B        360.00 C0402          
+C17        C0402             2191.315mil       2472mil   2191.315mil       2472mil    2171.63mil       2472mil  B        360.00 C0402          
+C16        C0402                 2036mil   2611.001mil       2036mil       2611mil       2036mil   2591.316mil  B         90.00 C0402          
+C15        C0402             1898.001mil       2471mil       1898mil       2471mil   1878.316mil       2471mil  B        360.00 C0402          
+C14        C0402             2335.685mil       2394mil   2335.685mil       2394mil       2316mil       2394mil  B        360.00 C0402          
+C13        C0402                 2036mil   2679.685mil       2036mil   2679.685mil       2036mil       2660mil  B         90.00 C0402          
+C12        C0402             2392.685mil       2613mil   2392.685mil       2613mil       2373mil       2613mil  B        360.00 C0402          
+C11        C0402             1924.315mil       2505mil   1924.315mil       2505mil       1944mil       2505mil  B        180.00 C0402          
+C9         C0805                 1615mil       2273mil       1615mil       2273mil    1654.37mil       2273mil  B        180.00 C0805          
+C8         C0805                 2444mil       2198mil       2444mil       2198mil       2444mil    2237.37mil  B        270.00 C0805          
+C7         C0805                 1928mil       2888mil       1928mil       2888mil    1967.37mil       2888mil  B        180.00 C0805          
+C6         C0805                 2434mil    2769.63mil       2434mil    2769.63mil       2434mil    2730.26mil  B         90.00 C0805          
+C5         C0402                 2015mil       2396mil       2015mil       2396mil   1995.315mil       2396mil  B        360.00 C0402          
+C4         C0402                 2040mil       2500mil       2040mil       2500mil       2040mil   2519.686mil  B        270.00 C0402          
+C3         C0805              1640.37mil       2520mil    1640.37mil       2520mil    1679.74mil       2520mil  B        180.00 C0805          
+C2         C0402                 3064mil   2813.001mil       3064mil       2813mil       3064mil   2793.316mil  T         90.00 C0402          
+C1         C0402                 3024mil   2813.001mil       3024mil       2813mil       3024mil   2793.316mil  T         90.00 C0402          
+U7         SO8_N              962.072mil    468.336mil    962.072mil    468.336mil    867.584mil    543.336mil  T        360.00 FDS9926A       
+C142       C0402             2387.371mil       1764mil    2387.37mil       1764mil   2367.686mil       1764mil  T        360.00 C0402          
+C143       C0402             2377.371mil       1944mil    2377.37mil       1944mil   2357.686mil       1944mil  T        360.00 C0402          
+F1         BelFuse-1812-0ZCG        213mil        139mil        213mil        139mil        316mil        139mil  B        180.00 PTC 1.5A hold, 3A trip
+R80        R0402              1329.37mil    665.001mil    1329.37mil        665mil    1329.37mil    645.316mil  T         90.00 R0402          
+U8         SOT23              2387.37mil       1854mil    2387.37mil       1854mil    2426.74mil   1816.598mil  T        180.00 REF3012AIDBZT  
+C138       CAP2917              428.5mil        735mil      428.5mil        735mil        319mil        735mil  B        360.00 C2917          
+D4         SMB                216.882mil        322mil    216.882mil        322mil        290mil        322mil  B        360.00 5.6V 3W        
+J6         CUI-PJ-037A            570mil     283.11mil        570mil     283.11mil        570mil     401.22mil  B         90.00 PWR Jack       
+C144       C0402                 2573mil       2158mil       2573mil       2158mil   2592.686mil       2158mil  T        180.00 C0402          
+D6         CREE_CLMVB-FKA_LightPipe       2000mil    144.055mil       2000mil    144.055mil   2029.528mil    122.402mil  T        360.00                
+R82        R0402             2975.315mil       2469mil   2975.315mil       2469mil       2995mil       2469mil  T        180.00 R0402          
+TP2        PCB_TESTPOINT_2      668.7mil   1130.253mil    738.297mil   1060.656mil    738.297mil   1060.656mil  T        135.00 Test Point     
+D5         PolyZen-CE         476.197mil        538mil        551mil        538mil        551mil        538mil  B        180.00 PolyZen CE     
+U9         Abracom_ASEM          2591mil       2246mil       2591mil       2246mil   2628.402mil   2204.662mil  T         90.00 ASEM_Abracon_Osc
+C49        C0402             1715.315mil       2762mil   1715.315mil       2762mil       1735mil       2762mil  B        180.00 C0402          
+U1         BGA256C100P16X16_1700X1700X155_XC7A35T-1FTG256C(Primary)   2055.276mil   2490.276mil   2055.276mil   2490.276mil       1760mil       2195mil  T         90.00 XC7A35T-1FTG256C
+C54        C0402                 2070mil   2666.685mil       2070mil   2666.685mil       2070mil       2647mil  B         90.00 C0402          
+C48        C0402                 2178mil       2828mil       2178mil       2828mil       2178mil   2808.315mil  B         90.00 C0402          
+C42        C0402                 2129mil       2829mil       2129mil       2829mil       2129mil   2809.315mil  B         90.00 C0402          
+C36        C0402                 2188mil   2706.685mil       2188mil   2706.685mil       2188mil       2687mil  B         90.00 C0402          
+C31        C0402                 2078mil   2782.685mil       2078mil   2782.685mil       2078mil       2763mil  B         90.00 C0402          
+C10        C0805              1477.63mil       2451mil    1477.63mil       2451mil       1517mil       2451mil  B        180.00 C0805          
+C103       C0402             3632.306mil    555.207mil   3632.307mil    555.207mil   3632.306mil    574.892mil  T        270.00 C0402          
+R15        R0402             4201.847mil    1860.25mil   4201.848mil    1860.25mil   4182.162mil    1860.25mil  T        360.00 R0402          
+R9         R0402             3208.685mil       2598mil   3208.685mil       2598mil    3228.37mil       2598mil  T        180.00 R0402          
+R14        R0402             2754.315mil       2698mil   2754.315mil       2698mil    2734.63mil       2698mil  T        360.00 R0402          
+R16        R0402             2753.685mil       2548mil   2753.685mil       2548mil    2773.37mil       2548mil  T        180.00 R0402          
+R18        R0402             3209.315mil       2698mil   3209.315mil       2698mil    3189.63mil       2698mil  T        360.00 R0402          
+R21        R0402             2753.999mil       2648mil   2753.999mil       2648mil   2773.684mil       2648mil  T        180.00 R0402          
+R83        R0402             3046.685mil       2469mil   3046.685mil       2469mil       3027mil       2469mil  T        360.00 R0402          
+

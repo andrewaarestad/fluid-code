@@ -1,0 +1,96 @@
+BGA Escape Route
+Filename     : C:\Users\George\OneDrive\Work\Fluid\fluid_0003\pcba\board\fluid_0003.PcbDoc
+Date         : 3/30/2017
+Time         : 2:08:34 PM
+Time Elapsed : 00:00:00
+
+U1
+    Differential Pair : Differential Pair 1B Pad : Pad U1-A15(2746.181mil,2240mil) on Top Layer on Net 1B_N Pad : Pad U1-B15(2746.181mil,2200.63mil) on Top Layer on Net 1B_P
+    Differential Pair : Differential Pair 1A Pad : Pad U1-B16(2785.551mil,2200.63mil) on Top Layer on Net 1A_N Pad : Pad U1-C16(2785.551mil,2161.26mil) on Top Layer on Net 1A_P
+    Differential Pair : Differential Pair DDR3_DQS_1 Pad : Pad U1-B1(2195mil,2200.63mil) on Top Layer on Net DDR3_DQS_1_N Pad : Pad U1-C1(2195mil,2161.26mil) on Top Layer on Net DDR3_DQS_1_P
+    Differential Pair : Differential Pair 2B Pad : Pad U1-A14(2706.811mil,2240mil) on Top Layer on Net 2B_N Pad : Pad U1-A13(2667.441mil,2240mil) on Top Layer on Net 2B_P
+    Differential Pair : Differential Pair DDR3_DQS_0 Pad : Pad U1-A4(2313.11mil,2240mil) on Top Layer on Net DDR3_DQS_0_N Pad : Pad U1-A5(2352.48mil,2240mil) on Top Layer on Net DDR3_DQS_0_P
+    Differential Pair : Differential Pair 2A Pad : Pad U1-A10(2549.331mil,2240mil) on Top Layer on Net 2A_N Pad : Pad U1-B9(2509.961mil,2200.63mil) on Top Layer on Net 2A_P
+    Differential Pair : Differential Pair FR Pad : Pad U1-A9(2509.961mil,2240mil) on Top Layer on Net FR_N Pad : Pad U1-A8(2470.591mil,2240mil) on Top Layer on Net FR_P
+    Pad U1-A16(2785.551mil,2240mil) on Top Layer on Net VCC2V5
+    Pad U1-A1(2195mil,2240mil) on Top Layer on Net GND
+    Pad U1-T16(2785.551mil,1649.449mil) on Top Layer on Net GND
+    Pad U1-T1(2195mil,1649.449mil) on Top Layer on Net VCC3V3
+    Pad U1-A15(2746.181mil,2240mil) on Top Layer on Net 1B_N
+    Pad U1-A2(2234.37mil,2240mil) on Top Layer on Net DDR3_DQ10
+    Pad U1-B16(2785.551mil,2200.63mil) on Top Layer on Net 1A_N
+    Pad U1-B1(2195mil,2200.63mil) on Top Layer on Net DDR3_DQS_1_N
+    Pad U1-R16(2785.551mil,1688.819mil) on Top Layer on Net NetP1_23
+    Pad U1-T15(2746.181mil,1649.449mil) on Top Layer on Net NetP1_25
+    Pad U1-A14(2706.811mil,2240mil) on Top Layer on Net 2B_N
+    Pad U1-A3(2273.74mil,2240mil) on Top Layer on Net DDR3_DQ4
+    Pad U1-C16(2785.551mil,2161.26mil) on Top Layer on Net 1A_P
+    Pad U1-C1(2195mil,2161.26mil) on Top Layer on Net DDR3_DQS_1_P
+    Pad U1-P16(2785.551mil,1728.189mil) on Top Layer on Net NetP1_18
+    Pad U1-T14(2706.811mil,1649.449mil) on Top Layer on Net NetP1_24
+    Pad U1-B15(2746.181mil,2200.63mil) on Top Layer on Net 1B_P
+    Pad U1-B2(2234.37mil,2200.63mil) on Top Layer on Net DDR3_DQ9
+    Pad U1-R15(2746.181mil,1688.819mil) on Top Layer on Net NetP1_19
+    Pad U1-A13(2667.441mil,2240mil) on Top Layer on Net 2B_P
+    Pad U1-A4(2313.11mil,2240mil) on Top Layer on Net DDR3_DQS_0_N
+    Pad U1-D1(2195mil,2121.89mil) on Top Layer on Net DDR3_DQ12
+    Pad U1-T13(2667.441mil,1649.449mil) on Top Layer on Net NetP1_30
+    Pad U1-B3(2273.74mil,2200.63mil) on Top Layer on Net DDR1V35
+    Pad U1-C15(2746.181mil,2161.26mil) on Top Layer on Net GND
+    Pad U1-C2(2234.37mil,2161.26mil) on Top Layer on Net DDR3_DQ8
+    Pad U1-P15(2746.181mil,1728.189mil) on Top Layer on Net NetP1_17
+    Pad U1-P2(2234.37mil,1728.189mil) on Top Layer on Net GND
+    Pad U1-R14(2706.811mil,1688.819mil) on Top Layer on Net VCC3V3
+    Pad U1-A5(2352.48mil,2240mil) on Top Layer on Net DDR3_DQS_0_P
+    Pad U1-E1(2195mil,2082.52mil) on Top Layer on Net DDR3_ADDR8
+    Pad U1-T5(2352.48mil,1649.449mil) on Top Layer on Net DEBUG_LED
+    Pad U1-A11(2588.701mil,2240mil) on Top Layer on Net GND
+    Pad U1-A6(2391.85mil,2240mil) on Top Layer on Net DDR1V35
+    Pad U1-B13(2667.441mil,2200.63mil) on Top Layer on Net VCC2V5
+    Pad U1-B4(2313.11mil,2200.63mil) on Top Layer on Net DDR3_DQ3
+    Pad U1-D2(2234.37mil,2121.89mil) on Top Layer on Net GND
+    Pad U1-F16(2785.551mil,2043.15mil) on Top Layer on Net GND
+    Pad U1-F1(2195mil,2043.15mil) on Top Layer on Net DDR1V35
+    Pad U1-L16(2785.551mil,1846.299mil) on Top Layer on Net VCC3V3
+    Pad U1-L1(2195mil,1846.299mil) on Top Layer on Net GND
+    Pad U1-N15(2746.181mil,1767.559mil) on Top Layer on Net GND
+    Pad U1-R4(2313.11mil,1688.819mil) on Top Layer on Net VCC3V3
+    Pad U1-T11(2588.701mil,1649.449mil) on Top Layer on Net VCC3V3
+    Pad U1-T6(2391.85mil,1649.449mil) on Top Layer on Net GND
+    Pad U1-A10(2549.331mil,2240mil) on Top Layer on Net 2A_N
+    Pad U1-A7(2431.22mil,2240mil) on Top Layer on Net DDR3_DQ0
+    Pad U1-G1(2195mil,2003.78mil) on Top Layer on Net DDR3_ADDR4
+    Pad U1-K16(2785.551mil,1885.669mil) on Top Layer on Net QSPI_DIO3
+    Pad U1-K1(2195mil,1885.669mil) on Top Layer on Net NetU1_K1
+    Pad U1-T10(2549.331mil,1649.449mil) on Top Layer on Net FPGA_MISC_A
+    Pad U1-T7(2431.22mil,1649.449mil) on Top Layer on Net SPI1_MISO
+    Pad U1-A9(2509.961mil,2240mil) on Top Layer on Net FR_N
+    Pad U1-A8(2470.591mil,2240mil) on Top Layer on Net FR_P
+    Pad U1-H1(2195mil,1964.409mil) on Top Layer on Net NetU1_H1
+    Pad U1-J1(2195mil,1925.039mil) on Top Layer on Net NetU1_J1
+    Pad U1-T9(2509.961mil,1649.449mil) on Top Layer on Net NetR40_2
+    Pad U1-T8(2470.591mil,1649.449mil) on Top Layer on Net SPI1_MOSI
+    Pad U1-B5(2352.48mil,2200.63mil) on Top Layer on Net DDR3_DQ2
+    Pad U1-E2(2234.37mil,2082.52mil) on Top Layer on Net DDR3_DQ11
+    Pad U1-M15(2746.181mil,1806.929mil) on Top Layer on Net NetR9_1
+    Pad U1-R5(2352.48mil,1688.819mil) on Top Layer on Net FPGA_MISC_B
+    Pad U1-B6(2391.85mil,2200.63mil) on Top Layer on Net DDR3_DQ1
+    Pad U1-F2(2234.37mil,2043.15mil) on Top Layer on Net DDR3_ADDR9
+    Pad U1-L15(2746.181mil,1846.299mil) on Top Layer on Net PUDC_B
+    Pad U1-L2(2234.37mil,1846.299mil) on Top Layer on Net NetU1_L2
+    Pad U1-R11(2588.701mil,1688.819mil) on Top Layer on Net NetU1_R11
+    Pad U1-R6(2391.85mil,1688.819mil) on Top Layer on Net P1_I2C1_SCL
+    Pad U1-B7(2431.22mil,2200.63mil) on Top Layer on Net NetU1_B7
+    Pad U1-G2(2234.37mil,2003.78mil) on Top Layer on Net DDR3_ADDR5
+    Pad U1-K15(2746.181mil,1885.669mil) on Top Layer on Net QSPI_DIO2
+    Pad U1-K2(2234.37mil,1885.669mil) on Top Layer on Net NetU1_K2
+    Pad U1-R10(2549.331mil,1688.819mil) on Top Layer on Net NetP1_34
+    Pad U1-R7(2431.22mil,1688.819mil) on Top Layer on Net P1_I2C1_SDA
+    Pad U1-B9(2509.961mil,2200.63mil) on Top Layer on Net 2A_P
+    Pad U1-B8(2470.591mil,2200.63mil) on Top Layer on Net GND
+    Pad U1-H15(2746.181mil,1964.409mil) on Top Layer on Net VCC2V5
+    Pad U1-H2(2234.37mil,1964.409mil) on Top Layer on Net NetU1_H2
+    Pad U1-J2(2234.37mil,1925.039mil) on Top Layer on Net DDR1V35
+    Pad U1-R9(2509.961mil,1688.819mil) on Top Layer on Net GND
+    Pad U1-R8(2470.591mil,1688.819mil) on Top Layer on Net SPI1_SCK
+count : 88

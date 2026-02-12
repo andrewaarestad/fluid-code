@@ -1,0 +1,92 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc
+Date     : 6/6/2017
+Time     : 10:43:51 AM
+
+Processing Rule : Clearance Constraint (Gap=6mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=6mil) (Max=30mil) (Preferred=10mil) (All)
+Rule Violations :0
+
+Processing Rule : Differential Pairs Uncoupled Length using the Gap Constraints (Min=8mil) (Max=10mil) (Prefered=9mil)  and Width Constraints (Min=6mil) (Max=15mil) (Prefered=10mil) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=1mil) (Max=200mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=3mil) (All),(All)
+   Violation between Minimum Solder Mask Sliver Constraint: (2.071mil < 3mil) Between Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer And Pad J1-2(2997.047mil,2799.016mil) on Top Layer [Top Solder] Mask Sliver [2.071mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.26mil < 3mil) Between Via (2947.835mil,2737.165mil) from Top Layer to Bottom Layer And Pad J3-1(2897.047mil,2726.953mil) on Multi-Layer [Top Solder] Mask Sliver [2.26mil] / [Bottom Solder] Mask Sliver [2.26mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (1.734mil < 3mil) Between Via (2947.835mil,2737.165mil) from Top Layer to Bottom Layer And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Top Solder] Mask Sliver [1.734mil] / [Bottom Solder] Mask Sliver [1.734mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (1.557mil < 3mil) Between Via (3046.26mil,2736.26mil) from Top Layer to Bottom Layer And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Top Solder] Mask Sliver [1.557mil] / [Bottom Solder] Mask Sliver [1.557mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (2.26mil < 3mil) Between Via (2600.787mil,2735mil) from Top Layer to Bottom Layer And Pad J4-1(2550mil,2724mil) on Multi-Layer [Top Solder] Mask Sliver [2.26mil] / [Bottom Solder] Mask Sliver [2.26mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (1.9mil < 3mil) Between Via (2600.787mil,2735mil) from Top Layer to Bottom Layer And Pad J4-2(2650mil,2724mil) on Multi-Layer [Top Solder] Mask Sliver [1.899mil] / [Bottom Solder] Mask Sliver [1.899mil]
+   Violation between Minimum Solder Mask Sliver Constraint: (1.9mil < 3mil) Between Via (2699.213mil,2735mil) from Top Layer to Bottom Layer And Pad J4-2(2650mil,2724mil) on Multi-Layer [Top Solder] Mask Sliver [1.899mil] / [Bottom Solder] Mask Sliver [1.899mil]
+Rule Violations :7
+
+Processing Rule : Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (8.14mil < 10mil) Between Text "C80" (3044mil,2371mil) on Top Overlay And Pad C77-2(3073.567mil,2356mil) on Top Layer [Top Overlay] to [Top Solder] clearance [8.14mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.521mil < 10mil) Between Text "C80" (3044mil,2371mil) on Top Overlay And Pad C75-2(3073.567mil,2411mil) on Top Layer [Top Overlay] to [Top Solder] clearance [7.521mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2988.047mil,2776.953mil)(2997.047mil,2767.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2988.047mil,2676.953mil)(2997.047mil,2685.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2997.047mil,2767.953mil)(3006.047mil,2776.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2997.047mil,2685.953mil)(3006.047mil,2676.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2641mil,2774mil)(2650mil,2765mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2650mil,2765mil)(2659mil,2774mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2641mil,2674mil)(2650mil,2683mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.459mil < 10mil) Between Track (2650mil,2683mil)(2659mil,2674mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Text "C108" (3583mil,2718mil) on Top Overlay And Pad Free-13(3593.325mil,2689.675mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2988.047mil,2676.953mil)(2997.047mil,2685.953mil) on Bottom Overlay And Pad R89-2(3000.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2997.047mil,2685.953mil)(3006.047mil,2676.953mil) on Bottom Overlay And Pad R89-2(3000.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2847.047mil,2676.953mil)(3147.047mil,2676.953mil) on Bottom Overlay And Pad R89-2(3000.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2847.047mil,2676.953mil)(3147.047mil,2676.953mil) on Bottom Overlay And Pad R89-1(3079.37mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2633mil,2674mil)(2641mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2641mil,2674mil)(2650mil,2683mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2659mil,2674mil)(2669mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2650mil,2683mil)(2659mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2500mil,2674mil)(2800mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Track (2500mil,2674mil)(2800mil,2674mil) on Bottom Overlay And Pad R90-1(2729.37mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]
+Rule Violations :21
+
+Processing Rule : Silk to Silk (Clearance=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Length Constraint (Min=0mil) (Max=22583.153mil) (InNet('NetD9_3') Or InNet('NetD8_3'))
+Rule Violations :0
+
+Processing Rule : Length Constraint (Min=0mil) (Max=22583.153mil) (InxSignalClass('p_analog'))
+Rule Violations :0
+
+Processing Rule : Matched Lengths(Tolerance=4mil) (InxSignalClass('pulser'))
+Rule Violations :0
+
+Processing Rule : Component Clearance Constraint ( Horizontal Gap = 10mil, Vertical Gap = 10mil ) (All),(All) 
+   Violation between Component Clearance Constraint: (Collision < 10mil) Between SMT Small Component R90-R0805 (2690mil,2651mil) on Bottom Layer And Small Component J4-Header 3 (2550mil,2724mil) on Bottom Layer 
+   Violation between Component Clearance Constraint: (Collision < 10mil) Between SMT Small Component R89-R0805 (3040mil,2651mil) on Bottom Layer And Small Component J3-Header 3 (2897.047mil,2726.953mil) on Bottom Layer 
+Rule Violations :2
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 30
+Time Elapsed        : 00:00:07

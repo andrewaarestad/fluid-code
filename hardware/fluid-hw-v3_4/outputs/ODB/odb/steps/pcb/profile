@@ -1,0 +1,15 @@
+#
+#Layer features
+#
+S P 0
+OB 0 0 I
+OS 0 3
+OS 4 3
+OS 4 2.645
+OS 4.44 2.645
+OS 4.44 0.546
+OS 4 0.546
+OS 4 0
+OS 0 0
+OE
+SE

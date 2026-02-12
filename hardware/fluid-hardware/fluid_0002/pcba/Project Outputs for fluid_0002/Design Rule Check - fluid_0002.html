@@ -1,0 +1,446 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD17\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">6/6/2017</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">10:43:51 AM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:07</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc" class="file"><acronym title="C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc">C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">30</td></tr>
+</table>
+</td>
+</table><a name="IDAKLP03JTP3CPMWZ4JKMOLEOMVCCXDYVSTHKUEILWAQLKR0QNU4WI"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSLZIQHCPVDOKKOMGBTOYJID1QB0UGTD3YMJLTOFPDLJIDKHXO1PB">Clearance Constraint (Gap=6mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4LZI0GPDCWP0JNEMALVNTYJD2MS5NOQY1PCCMNP3SPQV5UXIP2KC">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKCOHDZFVSM4NOHCZ2YTPMXGJCL02FZGFYTSUJHGJ2MKNQWFBIXCP">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID24GYAA3FJNKNL3PVGDKRPGYYIFCGII2JHZZVUNKVEVJJMBOIWZ2J">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4TMDO2LLUG04BXUFXGILQATBSJGOKP1Q4NOYBMB0RJQSO3C1L50">Width Constraint (Min=6mil) (Max=30mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDUXJ40XQ4VO5NCI10S4IDP5XAPQ43VFDGFUZV3GBVOFPBO2IMOTD">Differential Pairs Uncoupled Length using the Gap Constraints (Min=8mil) (Max=10mil) (Prefered=9mil)  and Width Constraints (Min=6mil) (Max=15mil) (Prefered=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXWTXJXVIOGQ3CJH0FUBAHSM4ZJSI1E3KA2WENSDGLHFVTJKHQ3TG">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDODOJRYIHASJLFGWMCPVVFPSGLJI33KYIC4APDKOUOLNOI51FDOZL">Hole Size Constraint (Min=1mil) (Max=200mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDYX4P5KYTMOW3OOGSZBQPP0WHKMBQK322QAE0B1OEKQAR4TVIV0IP">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZ0RYFBK0QFSEJAGHPWD14DRASCVJUTN0OEEEGTMGBJ4BZJ0H40AD">Minimum Solder Mask Sliver (Gap=3mil) (All),(All)</a></td>
+<td class="column2">7</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPA2FJUQJNEXXOJ2KCBBHU30MFGC3UCINNMYAIMB4FSZNMYC0AVS">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">21</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBC5P1KGIBJOVBX5XB3ACR5HPCDIW13QZDB0RMZBWSKIAMVOY0KXC">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDONYHRXNCBHRJM0ZMGTK2TBYURLPUM4CUF1RBAAP5XPEYVIFBRAB">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCUDFMKAB44MENKEXMHE1EF5CYE04L03EKW1EYTQYJNSWKAMUNQJ">Length Constraint (Min=0mil) (Max=22583.153mil) (InNet('NetD9_3') Or InNet('NetD8_3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2PLIGEHJ2EWXLCMIASV0IWWX5KGNPEFKR35JHWGWBRQU3PGDO2CE">Length Constraint (Min=0mil) (Max=22583.153mil) (InxSignalClass('p_analog'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPZXODHGPC3ZJBXB1HAYLZN0TJDNHQT1YMK0FOHB1KYULVKTJXU5J">Matched Lengths(Tolerance=4mil) (InxSignalClass('pulser'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGPPM1MMYLWMANGAH5N2NN3PEQKDCYPGNIRS4WDXCGR12BLXHF0L">Component Clearance Constraint ( Horizontal Gap = 10mil, Vertical Gap = 10mil ) (All),(All) </a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBPZCSRJ3L210FLBOBKCRSMAHWLNQ15XLFYKT4HF3MYNVKXNZ4QQG">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">30</td>
+</tr>
+</table><br><a name="IDZ0RYFBK0QFSEJAGHPWD14DRASCVJUTN0OEEEGTMGBJ4BZJ0H40AD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=3mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4546.922mil|Location2.X=4551.172mil|Location1.Y=3922.891mil|Location2.Y=3927.141mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4546.922mil|Location2.X=4551.172mil|Location1.Y=3922.891mil|Location2.Y=3927.141mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.071mil &lt; 3mil) Between Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer And Pad J1-2(2997.047mil,2799.016mil) on Top Layer [Top Solder] Mask Sliver [2.071mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4481.08mil|Location2.X=4485.33mil|Location1.Y=3899.04mil|Location2.Y=3903.29mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4481.08mil|Location2.X=4485.33mil|Location1.Y=3899.04mil|Location2.Y=3903.29mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.26mil &lt; 3mil) Between Via (2947.835mil,2737.165mil) from Top Layer to Bottom Layer And Pad J3-1(2897.047mil,2726.953mil) on Multi-Layer [Top Solder] Mask Sliver [2.26mil] / [Bottom Solder] Mask Sliver [2.26mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4513.735mil|Location2.X=4517.985mil|Location1.Y=3895.715mil|Location2.Y=3899.965mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4513.735mil|Location2.X=4517.985mil|Location1.Y=3895.715mil|Location2.Y=3899.965mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.734mil &lt; 3mil) Between Via (2947.835mil,2737.165mil) from Top Layer to Bottom Layer And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Top Solder] Mask Sliver [1.734mil] / [Bottom Solder] Mask Sliver [1.734mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4580.14mil|Location2.X=4584.39mil|Location1.Y=3895.11mil|Location2.Y=3899.36mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4580.14mil|Location2.X=4584.39mil|Location1.Y=3895.11mil|Location2.Y=3899.36mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.557mil &lt; 3mil) Between Via (3046.26mil,2736.26mil) from Top Layer to Bottom Layer And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Top Solder] Mask Sliver [1.557mil] / [Bottom Solder] Mask Sliver [1.557mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4134.032mil|Location2.X=4138.282mil|Location1.Y=3896.875mil|Location2.Y=3901.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4134.032mil|Location2.X=4138.282mil|Location1.Y=3896.875mil|Location2.Y=3901.125mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.26mil &lt; 3mil) Between Via (2600.787mil,2735mil) from Top Layer to Bottom Layer And Pad J4-1(2550mil,2724mil) on Multi-Layer [Top Solder] Mask Sliver [2.26mil] / [Bottom Solder] Mask Sliver [2.26mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4166.716mil|Location2.X=4170.966mil|Location1.Y=3893.287mil|Location2.Y=3897.537mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4166.716mil|Location2.X=4170.966mil|Location1.Y=3893.287mil|Location2.Y=3897.537mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.9mil &lt; 3mil) Between Via (2600.787mil,2735mil) from Top Layer to Bottom Layer And Pad J4-2(2650mil,2724mil) on Multi-Layer [Top Solder] Mask Sliver [1.899mil] / [Bottom Solder] Mask Sliver [1.899mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4233.034mil|Location2.X=4237.284mil|Location1.Y=3893.287mil|Location2.Y=3897.537mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4233.034mil|Location2.X=4237.284mil|Location1.Y=3893.287mil|Location2.Y=3897.537mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (1.9mil &lt; 3mil) Between Via (2699.213mil,2735mil) from Top Layer to Bottom Layer And Pad J4-2(2650mil,2724mil) on Multi-Layer [Top Solder] Mask Sliver [1.899mil] / [Bottom Solder] Mask Sliver [1.899mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDPA2FJUQJNEXXOJ2KCBBHU30MFGC3UCINNMYAIMB4FSZNMYC0AVS"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4598.465mil|Location2.X=4609.715mil|Location1.Y=3533.649mil|Location2.Y=3544.899mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4598.465mil|Location2.X=4609.715mil|Location1.Y=3533.649mil|Location2.Y=3544.899mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (8.14mil &lt; 10mil) Between Text "C80" (3044mil,2371mil) on Top Overlay And Pad C77-2(3073.567mil,2356mil) on Top Layer [Top Overlay] to [Top Solder] clearance [8.14mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4598.465mil|Location2.X=4609.715mil|Location1.Y=3570.195mil|Location2.Y=3581.445mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4598.465mil|Location2.X=4609.715mil|Location1.Y=3570.195mil|Location2.Y=3581.445mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.521mil &lt; 10mil) Between Text "C80" (3044mil,2371mil) on Top Overlay And Pad C75-2(3073.567mil,2411mil) on Top Layer [Top Overlay] to [Top Solder] clearance [7.521mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3918.598mil|Location2.Y=3929.848mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3918.598mil|Location2.Y=3929.848mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2988.047mil,2776.953mil)(2997.047mil,2767.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3852.057mil|Location2.Y=3863.307mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3852.057mil|Location2.Y=3863.307mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2988.047mil,2676.953mil)(2997.047mil,2685.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3918.598mil|Location2.Y=3929.848mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3918.598mil|Location2.Y=3929.848mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2997.047mil,2767.953mil)(3006.047mil,2776.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3852.057mil|Location2.Y=3863.307mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4543.422mil|Location2.X=4554.672mil|Location1.Y=3852.057mil|Location2.Y=3863.307mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2997.047mil,2685.953mil)(3006.047mil,2676.953mil) on Bottom Overlay And Pad J3-2(2997.047mil,2726.953mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3915.646mil|Location2.Y=3926.896mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3915.646mil|Location2.Y=3926.896mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2641mil,2774mil)(2650mil,2765mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3915.646mil|Location2.Y=3926.896mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3915.646mil|Location2.Y=3926.896mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2650mil,2765mil)(2659mil,2774mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3849.104mil|Location2.Y=3860.354mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3849.104mil|Location2.Y=3860.354mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2641mil,2674mil)(2650mil,2683mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3849.104mil|Location2.Y=3860.354mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4196.375mil|Location2.X=4207.625mil|Location1.Y=3849.104mil|Location2.Y=3860.354mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.459mil &lt; 10mil) Between Track (2650mil,2683mil)(2659mil,2674mil) on Bottom Overlay And Pad J4-2(2650mil,2724mil) on Multi-Layer [Bottom Overlay] to [Bottom Solder] clearance [7.459mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5125.335mil|Location2.X=5133.002mil|Location1.Y=3873.837mil|Location2.Y=3881.504mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5125.335mil|Location2.X=5133.002mil|Location1.Y=3873.837mil|Location2.Y=3881.504mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Text "C108" (3583mil,2718mil) on Top Overlay And Pad Free-13(3593.325mil,2689.675mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4536.214mil|Location2.X=4543.881mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4536.214mil|Location2.X=4543.881mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2988.047mil,2676.953mil)(2997.047mil,2685.953mil) on Bottom Overlay And Pad R89-2(3000.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4554.214mil|Location2.X=4561.881mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4554.214mil|Location2.X=4561.881mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2997.047mil,2685.953mil)(3006.047mil,2676.953mil) on Bottom Overlay And Pad R89-2(3000.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4529.112mil|Location2.X=4536.778mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4529.112mil|Location2.X=4536.778mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2847.047mil,2676.953mil)(3147.047mil,2676.953mil) on Bottom Overlay And Pad R89-2(3000.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4607.852mil|Location2.X=4615.518mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4607.852mil|Location2.X=4615.518mil|Location1.Y=3835.773mil|Location2.Y=3843.44mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2847.047mil,2676.953mil)(3147.047mil,2676.953mil) on Bottom Overlay And Pad R89-1(3079.37mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4189.167mil|Location2.X=4196.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4189.167mil|Location2.X=4196.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2633mil,2674mil)(2641mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4189.167mil|Location2.X=4196.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4189.167mil|Location2.X=4196.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2641mil,2674mil)(2650mil,2683mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4217.167mil|Location2.X=4224.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4217.167mil|Location2.X=4224.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2659mil,2674mil)(2669mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4207.167mil|Location2.X=4214.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4207.167mil|Location2.X=4214.833mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2650mil,2683mil)(2659mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4180.397mil|Location2.X=4188.063mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4180.397mil|Location2.X=4188.063mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2500mil,2674mil)(2800mil,2674mil) on Bottom Overlay And Pad R90-2(2650.63mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4259.137mil|Location2.X=4266.803mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4259.137mil|Location2.X=4266.803mil|Location1.Y=3834.167mil|Location2.Y=3841.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Track (2500mil,2674mil)(2800mil,2674mil) on Bottom Overlay And Pad R90-1(2729.37mil,2651mil) on Bottom Layer [Bottom Overlay] to [Bottom Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDGPPM1MMYLWMANGAH5N2NN3PEQKDCYPGNIRS4WDXCGR12BLXHF0L"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Component Clearance Constraint ( Horizontal Gap = 10mil, Vertical Gap = 10mil ) (All),(All) </th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4277.532mil|Location2.X=4285.198mil|Location1.Y=3830.23mil|Location2.Y=3837.896mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4277.532mil|Location2.X=4285.198mil|Location1.Y=3830.23mil|Location2.Y=3837.896mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 10mil) Between SMT Small Component R90-R0805 (2690mil,2651mil) on Bottom Layer And Small Component J4-Header 3 (2550mil,2724mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4627.532mil|Location2.X=4635.198mil|Location1.Y=3833.182mil|Location2.Y=3840.849mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\George\OneDrive\Work\Fluid\fluid_0002\pcba\board\fluid_0002.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4627.532mil|Location2.X=4635.198mil|Location1.Y=3833.182mil|Location2.Y=3840.849mil|Absolute=True">Component Clearance Constraint: (Collision &lt; 10mil) Between SMT Small Component R89-R0805 (3040mil,2651mil) on Bottom Layer And Small Component J3-Header 3 (2897.047mil,2726.953mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
